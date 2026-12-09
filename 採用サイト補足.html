@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>西友プラント工業株式会社 採用サイト｜未経験から関西の快適空間をつくる設備施工管理へ</title>
+  <!-- Google Fonts: Noto Sans JP & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#122B49',
+              dark: '#0B1C33',
+              soft: '#1F426E',
+            },
+            air: {
+              DEFAULT: '#1D63B8',
+              light: '#E7F1FC',
+              pale: '#F4F8FD',
+            },
+            warm: {
+              DEFAULT: '#EA7C1D',
+              dark: '#CF6710',
+              light: '#FFF3E6',
+            },
+            leaf: {
+              DEFAULT: '#65A30D',
+              lime: '#A3E635',
+              light: '#F4FCE8',
+            },
+            cream: {
+              DEFAULT: '#FAF8F4',
+              warm: '#F4F0E8',
+              border: '#E8E2D5',
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans JP"', '"Plus Jakarta Sans"', 'sans-serif'],
+            en: ['"Plus Jakarta Sans"', '"Noto Sans JP"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 柔らかなオフホワイト・アイボリー基調のMV背景 */
+    .hero-warm-bg {
+      background-color: #FAF8F4;
+      background-image:
+        radial-gradient(circle at 82% 24%, rgba(163, 230, 53, 0.14) 0%, transparent 46%),
+        radial-gradient(circle at 12% 20%, rgba(29, 99, 184, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 18% 88%, rgba(234, 124, 29, 0.07) 0%, transparent 45%);
+    }
+
+    /* 手書き風マーカーアンダーライン */
+    .marker-orange {
+      background: linear-gradient(transparent 62%, rgba(234, 124, 29, 0.28) 62%);
+      padding: 0 4px 2px;
+      border-radius: 2px;
+    }
+
+    .marker-lime {
+      background: linear-gradient(transparent 64%, rgba(163, 230, 53, 0.42) 64%);
+      padding: 0 4px 2px;
+      border-radius: 2px;
+    }
+
+    /* 吹き出しQ&Aカード */
+    .speech-bubble {
+      position: relative;
+      box-shadow: 0 10px 28px -8px rgba(18, 43, 73, 0.08);
+    }
+
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 32px;
+      width: 20px;
+      height: 20px;
+      background-color: #FFFFFF;
+      border-right: 1px solid #E8E2D5;
+      border-bottom: 1px solid #E8E2D5;
+      transform: rotate(45deg);
+    }
+
+    .soft-card {
+      box-shadow: 0 8px 26px -10px rgba(18, 43, 73, 0.08);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .soft-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px -12px rgba(18, 43, 73, 0.14);
+    }
+
+    .entry-banner-bg {
+      background-color: #122B49;
+      background-image:
+        radial-gradient(circle at 88% 18%, rgba(234, 124, 29, 0.24) 0%, transparent 46%),
+        radial-gradient(circle at 12% 85%, rgba(29, 99, 184, 0.35) 0%, transparent 52%);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body id="top" class="bg-cream text-slate-800 font-sans antialiased selection:bg-warm/20 selection:text-navy">
+
+  <!-- ========================================================================
+       ヘッダー（ナビゲーション＋ENTRYボタン）
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-cream-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-[72px]">
+        <!-- ロゴ -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-xl bg-navy flex items-center justify-center text-white shadow-sm group-hover:bg-air transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9h10a3 3 0 1 0-3-3" />
+              <path d="M3 14h15a3 3 0 1 1-3 3" />
+              <path d="M3 19h7" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-sm sm:text-base font-extrabold tracking-tight text-navy">西友プラント工業</span>
+              <span class="px-2 py-0.5 rounded-full bg-leaf-light text-leaf font-en text-[11px] font-extrabold tracking-wider">RECRUIT</span>
+            </div>
+            <div class="hidden sm:block text-[11px] text-slate-500 font-medium">未経験から関西の快適空間をつくる設備施工管理へ</div>
+          </div>
+        </a>
+
+        <!-- PCナビゲーション -->
+        <nav class="hidden lg:flex items-center gap-6 text-[13px] font-bold text-slate-700" aria-label="グローバルナビゲーション">
+          <a href="#section-vision" onclick="smoothScrollToSection('section-vision'); return false;" class="hover:text-air transition-colors py-1">私たちのビジョン</a>
+          <a href="#section-work" onclick="smoothScrollToSection('section-work'); return false;" class="hover:text-air transition-colors py-1">仕事の図鑑</a>
+          <a href="#section-survey" onclick="smoothScrollToSection('section-survey'); return false;" class="hover:text-air transition-colors py-1">西友の実態調査</a>
+          <a href="#section-benefits" onclick="smoothScrollToSection('section-benefits'); return false;" class="hover:text-air transition-colors py-1">教育制度・福利厚生</a>
+          <a href="#section-interview" onclick="smoothScrollToSection('section-interview'); return false;" class="hover:text-air transition-colors py-1">社員インタビュー</a>
+          <a href="#section-jobs" onclick="smoothScrollToSection('section-jobs'); return false;" class="hover:text-air transition-colors py-1">募集要項</a>
+          <button
+            type="button"
+            onclick="openEntryModal('entry')"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-warm hover:bg-warm-dark text-white font-en text-xs font-extrabold tracking-wider shadow-sm transition-all hover:-translate-y-0.5"
+          >
+            <span>ENTRY</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+        </nav>
+
+        <!-- モバイルメニューボタン -->
+        <div class="flex items-center gap-2 lg:hidden">
+          <button
+            type="button"
+            onclick="openEntryModal('entry')"
+            class="px-3.5 py-1.5 rounded-full bg-warm text-white font-en text-xs font-extrabold tracking-wider shadow-sm"
+          >
+            ENTRY
+          </button>
+          <button id="mobile-menu-btn" type="button" aria-label="メニューを開く" class="p-2 rounded-xl text-navy hover:bg-cream-warm focus:outline-none">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- モバイルドロワー -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-cream-border px-4 py-4 space-y-1 shadow-lg">
+      <a href="#section-vision" onclick="smoothScrollToSection('section-vision'); toggleMobileMenu(); return false;" class="block px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-cream">私たちのビジョン</a>
+      <a href="#section-work" onclick="smoothScrollToSection('section-work'); toggleMobileMenu(); return false;" class="block px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-cream">仕事の図鑑</a>
+      <a href="#section-survey" onclick="smoothScrollToSection('section-survey'); toggleMobileMenu(); return false;" class="block px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-cream">西友の実態調査</a>
+      <a href="#section-benefits" onclick="smoothScrollToSection('section-benefits'); toggleMobileMenu(); return false;" class="block px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-cream">教育制度・福利厚生</a>
+      <a href="#section-interview" onclick="smoothScrollToSection('section-interview'); toggleMobileMenu(); return false;" class="block px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-cream">社員インタビュー</a>
+      <a href="#section-jobs" onclick="smoothScrollToSection('section-jobs'); toggleMobileMenu(); return false;" class="block px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-cream">募集要項</a>
+      <button type="button" onclick="openEntryModal('entry'); toggleMobileMenu();" class="w-full mt-2 px-4 py-3 rounded-full text-sm font-extrabold text-center text-white bg-warm hover:bg-warm-dark">
+        Webエントリー・事前相談はこちら
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================================================================
+         01. ファーストビュー（MV）：楽しく働く、ちゃんと成長する。＋ 社員打ち合わせ写真
+         ======================================================================== -->
+    <section class="relative hero-warm-bg border-b border-cream-border overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+          <!-- 左カラム：親しみやすいキャッチコピー＆CTA -->
+          <div class="lg:col-span-6 space-y-5 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-cream-border shadow-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-leaf-lime ring-2 ring-leaf/30"></span>
+              <span class="font-en text-[11px] font-extrabold tracking-wider text-navy">SEIYU PLANT RECRUIT SITE</span>
+              <span class="text-xs font-bold text-slate-500">｜関西・未経験歓迎</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl xl:text-[46px] font-black text-navy leading-[1.35] tracking-tight">
+              <span class="marker-lime">楽しく働く</span>、<br />
+              <span class="marker-orange">ちゃんと成長する。</span>
+            </h1>
+
+            <p class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed max-w-xl mx-auto lg:mx-0">
+              安心してチャレンジできる環境で、<br class="hidden sm:inline" />
+              街の“快適”をつくる設備施工管理の技術者を目指しませんか？
+            </p>
+
+            <!-- 3つの安心ポイントチップ -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1">
+              <span class="px-3.5 py-1.5 rounded-full bg-white border border-cream-border text-xs font-extrabold text-navy shadow-sm">
+                未経験スタート <span class="text-air font-en">80%</span>
+              </span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white border border-cream-border text-xs font-extrabold text-navy shadow-sm">
+                先輩同行OJTでじっくり育成
+              </span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white border border-cream-border text-xs font-extrabold text-navy shadow-sm">
+                関西中心・転勤原則なし
+              </span>
+            </div>
+
+            <!-- CTAボタン -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 pt-2">
+              <a
+                href="#section-jobs"
+                onclick="smoothScrollToSection('section-jobs'); return false;"
+                class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-warm hover:bg-warm-dark text-white text-sm font-extrabold shadow-md transition-all hover:-translate-y-0.5"
+              >
+                <span>募集要項・エントリーを見る</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+              <a
+                href="#section-survey"
+                onclick="smoothScrollToSection('section-survey'); return false;"
+                class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white hover:bg-air-pale border border-slate-300 text-navy text-sm font-extrabold shadow-sm transition-colors"
+              >
+                <span>リアルな実態調査を見る</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 右カラム：社員打ち合わせ風景メインビジュアル（image_d75c26.png） -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-[28px] bg-white p-2.5 sm:p-3 border border-cream-border shadow-[0_20px_50px_-15px_rgba(18,43,73,0.14)]">
+              <div class="relative w-full aspect-[4/3] rounded-[22px] bg-[#FAF8F4] overflow-hidden">
+                <img
+                  id="mv-staff-img"
+                  src="image_d75c26.png"
+                  alt="西友プラント工業の先輩と若手社員が笑顔で打ち合わせをする様子"
+                  class="w-full h-full object-cover object-center"
+                  onerror="this.style.display='none';document.getElementById('mv-staff-fallback').classList.remove('hidden');"
+                />
+
+                <!-- 画像未配置時のプレビュー用イラストフォールバック -->
+                <div id="mv-staff-fallback" class="hidden w-full h-full bg-[#FAF8F4] flex flex-col items-center justify-center p-6 text-center">
+                  <div class="w-16 h-16 rounded-2xl bg-leaf-light text-leaf flex items-center justify-center mb-3">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                  </div>
+                  <p class="text-sm font-extrabold text-navy">社員打ち合わせ写真（image_d75c26.png）</p>
+                  <p class="text-xs text-slate-500 mt-1">同じフォルダに画像を配置するか、右上のボタンから選択して確認できます</p>
+                </div>
+
+                <!-- 手元の画像を即座にプレビュー差し替えできる確認用ボタン（印刷時は非表示） -->
+                <label
+                  for="mv-image-picker"
+                  class="no-print absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 hover:bg-white text-navy border border-slate-200 text-[11px] font-bold shadow-sm cursor-pointer opacity-80 hover:opacity-100 transition-opacity"
+                  title="手元の画像ファイルを選択してMVプレビューを確認できます"
+                >
+                  <svg class="w-3.5 h-3.5 text-air" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <rect x="3" y="3" width="18" height="18" rx="3" />
+                    <circle cx="8.5" cy="8.5" r="1.5" />
+                    <path d="m21 15-5-5L5 21" />
+                  </svg>
+                  <span>画像を選択して確認</span>
+                </label>
+                <input id="mv-image-picker" type="file" accept="image/*" class="hidden" onchange="previewCustomMvImage(event)" />
+              </div>
+
+              <!-- 下部キャプションバー -->
+              <div class="pt-3 px-2 pb-1 flex items-center justify-between gap-2 text-xs">
+                <span class="font-extrabold text-navy flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-leaf-lime inline-block"></span>
+                  先輩・若手の距離が近く、何でも相談できる職場です！
+                </span>
+                <span class="hidden sm:inline font-en text-[11px] font-bold text-slate-400">OSAKA / KANSAI</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         02. What we value（私たちが大切にしていること ＋ 3つの本音吹き出しQ&A）
+         ======================================================================== -->
+    <section class="bg-white py-16 md:py-20 border-b border-cream-border">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="font-en text-xs font-extrabold tracking-[0.2em] text-air uppercase mb-2">What we value</p>
+          <h2 class="text-2xl sm:text-3xl font-black text-navy leading-snug">
+            西友プラントが大切にしているのは、<br />
+            <span class="marker-orange">“仕事を楽しみ、自ら挑戦し、成長すること”</span>
+          </h2>
+          <p class="text-sm text-slate-600 mt-4 leading-relaxed">
+            大変なことも、面白いことも、仲間と一緒に経験しながら、<br class="hidden sm:inline" />
+            一人ひとりが自分のペースで挑戦して成長できる会社です。
+          </p>
+        </div>
+
+        <!-- 3つの本音Q&A吹き出しカード -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Q1 -->
+          <div class="speech-bubble rounded-3xl bg-white border border-cream-border p-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-air-light text-air text-xs font-extrabold mb-3">
+              <span class="font-en">Q.</span> 未経験でも大丈夫？
+            </div>
+            <div class="text-lg font-black text-navy leading-snug">
+              A. 大丈夫。<br />ちゃんと教えます。
+            </div>
+            <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
+              先輩に同行しながら道具の名前や図面の見方からスタート。いきなり一人で現場に放り出すことはありません。
+            </p>
+          </div>
+
+          <!-- Q2 -->
+          <div class="speech-bubble rounded-3xl bg-white border border-cream-border p-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-leaf-light text-leaf text-xs font-extrabold mb-3">
+              <span class="font-en">Q.</span> 体育会系で厳しい？
+            </div>
+            <div class="text-lg font-black text-navy leading-snug">
+              A. いいえ。<br />わりと穏やかです。
+            </div>
+            <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
+              怒鳴り声が飛ぶような古い空気はなく、事務所でも現場でも笑顔で相談し合える落ち着いた雰囲気です。
+            </p>
+          </div>
+
+          <!-- Q3 -->
+          <div class="speech-bubble rounded-3xl bg-white border border-cream-border p-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-warm-light text-warm-dark text-xs font-extrabold mb-3">
+              <span class="font-en">Q.</span> 仕事は大変？
+            </div>
+            <div class="text-lg font-black text-navy leading-snug">
+              A. 正直、大変。<br />でも面白い！
+            </div>
+            <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
+              たくさんの職人さんと段取りを組んで設備が動き出した瞬間は、地図や街に残る大きな達成感があります。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         03. 西友プラントに合うのは、こんな人。（6つのチェックリスト）
+         ======================================================================== -->
+    <section class="bg-cream py-16 md:py-20 border-b border-cream-border">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="font-en text-xs font-extrabold tracking-[0.2em] text-warm uppercase mb-2">WHO FITS US</p>
+          <h2 class="text-2xl sm:text-3xl font-black text-navy">西友プラントに合うのは、こんな人。</h2>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            私たちが大切にしているのは、周りとコミュニケーションを取りながら明るく真面目に仕事へ向き合えること。<br class="hidden sm:inline" />
+            ガツガツした体育会系ではなく、仲間と協力しながらコツコツ成長したい方に向いている会社です。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="soft-card rounded-2xl bg-white border border-cream-border p-5 flex items-center gap-3.5">
+            <span class="w-8 h-8 rounded-full bg-air-light text-air flex items-center justify-center shrink-0 font-black text-sm">✓</span>
+            <span class="text-sm sm:text-[15px] font-extrabold text-navy">あいさつは大事だと思う</span>
+          </div>
+
+          <div class="soft-card rounded-2xl bg-white border border-cream-border p-5 flex items-center gap-3.5">
+            <span class="w-8 h-8 rounded-full bg-air-light text-air flex items-center justify-center shrink-0 font-black text-sm">✓</span>
+            <span class="text-sm sm:text-[15px] font-extrabold text-navy">ガツガツより、コツコツ派</span>
+          </div>
+
+          <div class="soft-card rounded-2xl bg-white border border-cream-border p-5 flex items-center gap-3.5">
+            <span class="w-8 h-8 rounded-full bg-air-light text-air flex items-center justify-center shrink-0 font-black text-sm">✓</span>
+            <span class="text-sm sm:text-[15px] font-extrabold text-navy">国家資格で手に職をつけたい</span>
+          </div>
+
+          <div class="soft-card rounded-2xl bg-white border border-cream-border p-5 flex items-center gap-3.5">
+            <span class="w-8 h-8 rounded-full bg-warm-light text-warm flex items-center justify-center shrink-0 font-black text-sm">✓</span>
+            <span class="text-sm sm:text-[15px] font-extrabold text-navy">分からないことは聞いたほうが早いと思う</span>
+          </div>
+
+          <div class="soft-card rounded-2xl bg-white border border-cream-border p-5 flex items-center gap-3.5">
+            <span class="w-8 h-8 rounded-full bg-warm-light text-warm flex items-center justify-center shrink-0 font-black text-sm">✓</span>
+            <span class="text-sm sm:text-[15px] font-extrabold text-navy">どうせ働くなら、楽しいほうがいい</span>
+          </div>
+
+          <div class="soft-card rounded-2xl bg-white border border-cream-border p-5 flex items-center gap-3.5">
+            <span class="w-8 h-8 rounded-full bg-warm-light text-warm flex items-center justify-center shrink-0 font-black text-sm">✓</span>
+            <span class="text-sm sm:text-[15px] font-extrabold text-navy">人間関係のいい職場で働きたい</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         04. Message（社長からのメッセージ：親しみやすい等身大メッセージ）
+         ======================================================================== -->
+    <section id="section-message" class="bg-white py-16 md:py-20 border-b border-cream-border">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-[32px] bg-cream border border-cream-border p-6 sm:p-10 md:p-12">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <!-- 左：代表プロフィールビジュアル -->
+            <div class="md:col-span-4 flex flex-col items-center text-center">
+              <div class="w-44 h-44 sm:w-48 sm:h-48 rounded-3xl bg-white border-2 border-cream-border shadow-sm flex items-center justify-center overflow-hidden">
+                <svg viewBox="0 0 180 180" class="w-40 h-40" role="img" aria-label="代表取締役 イラスト">
+                  <circle cx="90" cy="64" r="30" fill="#FDE6D8" stroke="#122B49" stroke-width="2.5" />
+                  <path d="M60 58 C60 34, 120 34, 120 58 Z" fill="#122B49" />
+                  <circle cx="79" cy="66" r="3" fill="#122B49" />
+                  <circle cx="101" cy="66" r="3" fill="#122B49" />
+                  <path d="M80 79 Q90 87 100 79" fill="none" stroke="#122B49" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M42 172 C46 124, 65 110, 90 110 C115 110, 134 124, 138 172 Z" fill="#1D63B8" stroke="#122B49" stroke-width="2.5" />
+                  <polygon points="78,110 102,110 90,136" fill="#FFFFFF" />
+                </svg>
+              </div>
+              <div class="mt-4">
+                <div class="text-xs font-bold text-slate-500">西友プラント工業株式会社</div>
+                <div class="text-base font-black text-navy mt-0.5">代表取締役メッセージ</div>
+              </div>
+            </div>
+
+            <!-- 右：メッセージ本文 -->
+            <div class="md:col-span-8 space-y-4">
+              <div>
+                <p class="font-en text-xs font-extrabold tracking-[0.2em] text-air uppercase">Message</p>
+                <h2 class="text-2xl sm:text-3xl font-black text-navy mt-1">社長からのメッセージ</h2>
+              </div>
+
+              <div class="space-y-3.5 text-sm sm:text-[15px] text-slate-700 leading-[1.9]">
+                <p>
+                  初めまして。西友プラント工業の採用サイトをご覧いただき、誠にありがとうございます。
+                </p>
+                <p>
+                  設備工事や施工管理と聞くと、「難しそう」「専門知識がないと無理そう」というイメージがあるかもしれませんが、全然そんなことはありません。先輩たちが現場で一つひとつ丁寧に教えますので、ゼロからのスタートでもやる気があれば必ずプロになれます。
+                </p>
+                <p>
+                  私が一番大切にしているのは、一緒に働く仲間が<strong class="text-navy font-extrabold">「毎日楽しく働けて、ちゃんと成長・還元される会社」</strong>にすること。関西の街の快適を支えるやりがいと、しっかり稼げる環境を用意してお待ちしています！
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         05. Vision（私たちのビジョン）
+         ======================================================================== -->
+    <section id="section-vision" class="bg-cream py-16 md:py-20 border-b border-cream-border">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <p class="font-en text-xs font-extrabold tracking-[0.2em] text-air uppercase">Vision</p>
+            <h2 class="text-2xl sm:text-3xl font-black text-navy leading-snug">
+              私たちのビジョン<br />
+              <span class="marker-orange">10年後の「ありがとう」を、今の「楽しさ」から</span>
+            </h2>
+            <p class="text-sm sm:text-[15px] text-slate-700 leading-[1.9]">
+              私たちが目指しているのは、一緒に働く仲間たちが心から「楽しい」という気持ちで働きながら、自分たちの仕事を通じて目の前のお客様や協力会社様から「ありがとう」をいただける会社になることです。
+            </p>
+            <p class="text-sm sm:text-[15px] text-slate-700 leading-[1.9]">
+              そのために、年齢や社歴に関係なく意見を出し合い、現場の働きやすさや育成環境を日々アップデートしています。
+            </p>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl bg-white border border-cream-border p-6 shadow-sm">
+              <div class="text-xs font-extrabold text-air mb-3">西友プラントが支える空間</div>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="rounded-2xl bg-air-pale p-4 text-center">
+                  <div class="text-2xl mb-1" aria-hidden="true">🏢</div>
+                  <div class="text-xs font-extrabold text-navy">商業施設・オフィス</div>
+                </div>
+                <div class="rounded-2xl bg-air-pale p-4 text-center">
+                  <div class="text-2xl mb-1" aria-hidden="true">🏥</div>
+                  <div class="text-xs font-extrabold text-navy">病院・医療福祉施設</div>
+                </div>
+                <div class="rounded-2xl bg-air-pale p-4 text-center">
+                  <div class="text-2xl mb-1" aria-hidden="true">🏫</div>
+                  <div class="text-xs font-extrabold text-navy">学校・教育機関</div>
+                </div>
+                <div class="rounded-2xl bg-air-pale p-4 text-center">
+                  <div class="text-2xl mb-1" aria-hidden="true">🏭</div>
+                  <div class="text-xs font-extrabold text-navy">工場・プラント施設</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         06. Encyclopedia（仕事の図鑑：西友プラントの仕事ってどんなことをするの？）
+         ======================================================================== -->
+    <section id="section-work" class="bg-white py-16 md:py-20 border-b border-cream-border">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="font-en text-xs font-extrabold tracking-[0.2em] text-air uppercase mb-2">ENCYCLOPEDIA｜仕事の図鑑</p>
+          <h2 class="text-2xl sm:text-3xl font-black text-navy">
+            西友プラントは、<br />建物の“快適”をつくる司令塔です！
+          </h2>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            病院・学校・商業施設・工場など、多くの人が利用する建物の「空調設備」「給排水衛生設備」が正しく安全に動くよう、段取りとチームまとめを担うのが私たちの役割です。
+          </p>
+        </div>
+
+        <!-- 連携図解カード -->
+        <div class="rounded-3xl bg-cream border border-cream-border p-5 sm:p-8 mb-8">
+          <div class="text-xs font-extrabold text-navy text-center mb-4">現場をつなぐ「設備施工管理」のポジション</div>
+          <svg viewBox="0 0 880 120" class="w-full h-auto block" role="img" aria-label="発注者・ゼネコンと西友プラント施工管理、協力会社・職人の連携図解">
+            <line x1="230" y1="60" x2="350" y2="60" stroke="#1D63B8" stroke-width="2.5" stroke-dasharray="5 4" />
+            <polygon points="350,55 360,60 350,65" fill="#1D63B8" />
+            <line x1="520" y1="60" x2="640" y2="60" stroke="#1D63B8" stroke-width="2.5" stroke-dasharray="5 4" />
+            <polygon points="640,55 650,60 640,65" fill="#1D63B8" />
+            <text x="295" y="45" text-anchor="middle" fill="#122B49" font-size="11" font-weight="800">仕様・日程調整</text>
+            <text x="580" y="45" text-anchor="middle" fill="#122B49" font-size="11" font-weight="800">段取り・安全指示</text>
+
+            <rect x="20" y="16" width="210" height="88" rx="16" fill="#FFFFFF" stroke="#E8E2D5" stroke-width="2" />
+            <text x="125" y="54" text-anchor="middle" fill="#122B49" font-size="14" font-weight="800">ゼネコン・発注者</text>
+            <text x="125" y="76" text-anchor="middle" fill="#64748B" font-size="11">商業・医療・学校・工場</text>
+
+            <rect x="360" y="10" width="160" height="100" rx="18" fill="#122B49" />
+            <text x="440" y="50" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">西友プラント</text>
+            <text x="440" y="72" text-anchor="middle" fill="#A3E635" font-size="12" font-weight="800">施工管理（指揮者）</text>
+            <text x="440" y="92" text-anchor="middle" fill="#E2E8F0" font-size="10.5">重い資材運びはしません！</text>
+
+            <rect x="650" y="16" width="210" height="88" rx="16" fill="#FFFFFF" stroke="#E8E2D5" stroke-width="2" />
+            <text x="755" y="54" text-anchor="middle" fill="#122B49" font-size="14" font-weight="800">協力会社・職人さん</text>
+            <text x="755" y="76" text-anchor="middle" fill="#64748B" font-size="11">空調・給排水・ダクトのプロ</text>
+          </svg>
+
+          <!-- 4つの管理業務 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+            <div class="rounded-2xl bg-white p-5 border border-cream-border">
+              <div class="font-en text-xs font-extrabold text-air mb-1">01 / SCHEDULE</div>
+              <h3 class="text-base font-black text-navy mb-1">工程管理</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">工期に間に合うよう作業手順や資材の段取りを組みます。</p>
+            </div>
+            <div class="rounded-2xl bg-white p-5 border border-cream-border">
+              <div class="font-en text-xs font-extrabold text-air mb-1">02 / SAFETY</div>
+              <h3 class="text-base font-black text-navy mb-1">安全管理</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">朝礼や装備チェックで、現場全員がケガなく働ける環境を守ります。</p>
+            </div>
+            <div class="rounded-2xl bg-white p-5 border border-cream-border">
+              <div class="font-en text-xs font-extrabold text-air mb-1">03 / QUALITY</div>
+              <h3 class="text-base font-black text-navy mb-1">品質管理</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">図面通りに施工されているか写真記録や試運転で確認します。</p>
+            </div>
+            <div class="rounded-2xl bg-white p-5 border border-cream-border">
+              <div class="font-en text-xs font-extrabold text-air mb-1">04 / COST</div>
+              <h3 class="text-base font-black text-navy mb-1">原価管理</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">必要な部材や予算のバランスを見守りながら進行します。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         07. Survey（西友の実態調査：数字データ ＋ 1日の流れ ＋ 本音Q&A）
+         ======================================================================== -->
+    <section id="section-survey" class="bg-cream py-16 md:py-20 border-b border-cream-border">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="font-en text-xs font-extrabold tracking-[0.2em] text-warm uppercase mb-2">SURVEY｜西友の実態調査</p>
+          <h2 class="text-2xl sm:text-3xl font-black text-navy">
+            実際のところ、西友プラントってどんな会社？
+          </h2>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            気になるけれど面接では少し聞きづらいことを、社員データやリアルな1日のスケジュール・Q&amp;A形式でまとめました！
+          </p>
+        </div>
+
+        <!-- 4つの数字カード -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-10">
+          <div class="soft-card rounded-3xl bg-white border border-cream-border p-5 sm:p-6 text-center">
+            <div class="text-xs font-extrabold text-slate-500">異業種・未経験スタート</div>
+            <div class="font-en text-4xl sm:text-5xl font-black text-air tabular-nums my-2">
+              80<span class="text-lg font-extrabold text-navy ml-0.5">%</span>
+            </div>
+            <p class="text-[11px] text-slate-500">文系・飲食・営業出身も活躍中</p>
+          </div>
+
+          <div class="soft-card rounded-3xl bg-white border border-cream-border p-5 sm:p-6 text-center">
+            <div class="text-xs font-extrabold text-slate-500">20代・30代の若手〜中堅比率</div>
+            <div class="font-en text-4xl sm:text-5xl font-black text-navy tabular-nums my-2">
+              80<span class="text-lg font-extrabold text-air ml-0.5">%</span>
+            </div>
+            <p class="text-[11px] text-slate-500">20代45%・30代35%の活気ある構成</p>
+          </div>
+
+          <div class="soft-card rounded-3xl bg-white border border-cream-border p-5 sm:p-6 text-center">
+            <div class="text-xs font-extrabold text-slate-500">独り立ちまでの育成目安</div>
+            <div class="font-en text-4xl sm:text-5xl font-black text-warm tabular-nums my-2">
+              5<span class="text-lg font-extrabold text-navy ml-0.5">年</span>
+            </div>
+            <p class="text-[11px] text-slate-500">先輩同行OJT（3〜6ヶ月）から段階育成</p>
+          </div>
+
+          <div class="soft-card rounded-3xl bg-white border border-cream-border p-5 sm:p-6 text-center">
+            <div class="text-xs font-extrabold text-slate-500">関西圏の業務割合</div>
+            <div class="font-en text-4xl sm:text-5xl font-black text-navy tabular-nums my-2">
+              95<span class="text-lg font-extrabold text-air ml-0.5">%</span>
+            </div>
+            <p class="text-[11px] text-slate-500">大阪中心・転居を伴う転勤原則なし</p>
+          </div>
+        </div>
+
+        <!-- リアルな1日の流れ -->
+        <div class="rounded-3xl bg-white border border-cream-border p-6 sm:p-8 mb-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <h3 class="text-base sm:text-lg font-black text-navy">若手先輩社員のリアルな1日の流れ</h3>
+            <span class="px-3 py-1 rounded-full bg-air-light text-air text-xs font-extrabold">無理のないスケジュール進行</span>
+          </div>
+          <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <li class="rounded-2xl bg-cream p-4 border border-cream-border">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-navy text-white font-en text-xs font-extrabold">08:30</span>
+              <div class="text-sm font-extrabold text-navy mt-2">出社・朝礼</div>
+              <p class="text-xs text-slate-600 mt-1">チームでその日の予定と安全ポイントを共有。</p>
+            </li>
+            <li class="rounded-2xl bg-cream p-4 border border-cream-border">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-air text-white font-en text-xs font-extrabold">09:30</span>
+              <div class="text-sm font-extrabold text-navy mt-2">現場巡回・打合せ</div>
+              <p class="text-xs text-slate-600 mt-1">職人さんと挨拶し、工事の進み具合を確認。</p>
+            </li>
+            <li class="rounded-2xl bg-cream p-4 border border-cream-border">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-air text-white font-en text-xs font-extrabold">12:00</span>
+              <div class="text-sm font-extrabold text-navy mt-2">お昼休憩</div>
+              <p class="text-xs text-slate-600 mt-1">現場近くでランチ。先輩と雑談しながらリフレッシュ！</p>
+            </li>
+            <li class="rounded-2xl bg-cream p-4 border border-cream-border">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-air text-white font-en text-xs font-extrabold">13:00</span>
+              <div class="text-sm font-extrabold text-navy mt-2">写真記録・翌日段取り</div>
+              <p class="text-xs text-slate-600 mt-1">施工写真の整理や翌日の資材手配を端末で入力。</p>
+            </li>
+            <li class="rounded-2xl bg-cream p-4 border border-cream-border">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-warm text-white font-en text-xs font-extrabold">17:30</span>
+              <div class="text-sm font-extrabold text-navy mt-2">日報作成・退社</div>
+              <p class="text-xs text-slate-600 mt-1">進捗をまとめて業務終了。プライベートも充実！</p>
+            </li>
+          </ol>
+        </div>
+
+        <!-- よくある質問アコーディオン -->
+        <div class="max-w-4xl mx-auto">
+          <h3 class="text-base sm:text-lg font-black text-navy text-center mb-4">面接前に知っておきたいQ&amp;A</h3>
+          <div id="faq-list" class="space-y-3">
+            <div class="faq-item rounded-2xl border border-cream-border bg-white overflow-hidden">
+              <button type="button" onclick="toggleFaqItem(0)" aria-expanded="false" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-cream/60 transition-colors">
+                <span class="flex items-center gap-3 text-sm font-extrabold text-navy">
+                  <span class="w-7 h-7 rounded-full bg-air text-white font-en text-xs font-extrabold flex items-center justify-center shrink-0">Q</span>
+                  <span>現場の職人さんは怖くないですか？</span>
+                </span>
+                <svg class="faq-chevron w-5 h-5 text-air shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6" /></svg>
+              </button>
+              <div class="faq-answer hidden px-5 pb-4 pt-1 text-xs sm:text-sm text-slate-600 border-t border-cream-border bg-cream/40">
+                <p class="pt-2 pl-10">長年お付き合いのある協力会社さんが多く、気持ちの良い挨拶と丁寧な連絡を心がければ、未経験の若手にも気さくに教えてくれる優しい職人さんばかりです。</p>
+              </div>
+            </div>
+
+            <div class="faq-item rounded-2xl border border-cream-border bg-white overflow-hidden">
+              <button type="button" onclick="toggleFaqItem(1)" aria-expanded="false" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-cream/60 transition-colors">
+                <span class="flex items-center gap-3 text-sm font-extrabold text-navy">
+                  <span class="w-7 h-7 rounded-full bg-air text-white font-en text-xs font-extrabold flex items-center justify-center shrink-0">Q</span>
+                  <span>少人数だと放置されてしまいませんか？</span>
+                </span>
+                <svg class="faq-chevron w-5 h-5 text-air shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6" /></svg>
+              </button>
+              <div class="faq-answer hidden px-5 pb-4 pt-1 text-xs sm:text-sm text-slate-600 border-t border-cream-border bg-cream/40">
+                <p class="pt-2 pl-10">むしろ距離が近い分、先輩やリーダーが常に成長度合いを見守っています。「何が分からないか分からない」段階から何度でも質問できる環境です。</p>
+              </div>
+            </div>
+
+            <div class="faq-item rounded-2xl border border-cream-border bg-white overflow-hidden">
+              <button type="button" onclick="toggleFaqItem(2)" aria-expanded="false" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-cream/60 transition-colors">
+                <span class="flex items-center gap-3 text-sm font-extrabold text-navy">
+                  <span class="w-7 h-7 rounded-full bg-air text-white font-en text-xs font-extrabold flex items-center justify-center shrink-0">Q</span>
+                  <span>転居を伴う転勤はありますか？</span>
+                </span>
+                <svg class="faq-chevron w-5 h-5 text-air shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6" /></svg>
+              </button>
+              <div class="faq-answer hidden px-5 pb-4 pt-1 text-xs sm:text-sm text-slate-600 border-t border-cream-border bg-cream/40">
+                <p class="pt-2 pl-10">原則ありません。大阪を中心に関西一円の現場がメインのため、地元・関西で腰を据えて長くキャリアを築けます。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         08. Training & Benefits（教育制度・福利厚生）
+         ======================================================================== -->
+    <section id="section-benefits" class="bg-white py-16 md:py-20 border-b border-cream-border">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="font-en text-xs font-extrabold tracking-[0.2em] text-air uppercase mb-2">TRAINING &amp; BENEFITS｜教育制度・福利厚生</p>
+          <h2 class="text-2xl sm:text-3xl font-black text-navy">
+            未経験から、ちゃんと育つ仕組みがあります。
+          </h2>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            入社時に専門知識がなくても大丈夫。先輩同行OJTや国家資格の取得サポートを通じて、一生モノの技術が身につく環境を整えています。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="soft-card rounded-3xl bg-cream border border-cream-border p-6">
+            <div class="w-12 h-12 rounded-2xl bg-white border border-cream-border text-air flex items-center justify-center font-en font-black text-sm mb-4">01</div>
+            <h3 class="text-base font-black text-navy mb-2">先輩同行OJT育成</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">入社後3〜6ヶ月は先輩と行動を共にし、図面・用語・安全ルールを基礎から習得できます。</p>
+          </div>
+
+          <div class="soft-card rounded-3xl bg-cream border border-cream-border p-6">
+            <div class="w-12 h-12 rounded-2xl bg-white border border-cream-border text-air flex items-center justify-center font-en font-black text-sm mb-4">02</div>
+            <h3 class="text-base font-black text-navy mb-2">資格取得支援・手当</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">2級・1級管工事施工管理技士の受験費用・講習をサポート。合格後は資格手当も支給！</p>
+          </div>
+
+          <div class="soft-card rounded-3xl bg-cream border border-cream-border p-6">
+            <div class="w-12 h-12 rounded-2xl bg-white border border-cream-border text-warm flex items-center justify-center font-en font-black text-sm mb-4">03</div>
+            <h3 class="text-base font-black text-navy mb-2">装備・端末フル貸与</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">作業着・ヘルメット・安全靴・管理用端末など必要な道具は会社でしっかり用意します。</p>
+          </div>
+
+          <div class="soft-card rounded-3xl bg-cream border border-cream-border p-6">
+            <div class="w-12 h-12 rounded-2xl bg-white border border-cream-border text-leaf flex items-center justify-center font-en font-black text-sm mb-4">04</div>
+            <h3 class="text-base font-black text-navy mb-2">昇給賞与・代休相談可</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">昇給年1回・賞与年2回・各種諸手当あり。繁忙期前後の休日調整や代休も柔軟に相談できます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         09. Interview（社員インタビュー）
+         ======================================================================== -->
+    <section id="section-interview" class="bg-cream py-16 md:py-20 border-b border-cream-border">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="font-en text-xs font-extrabold tracking-[0.2em] text-warm uppercase mb-2">Interview｜社員インタビュー</p>
+          <h2 class="text-2xl sm:text-3xl font-black text-navy">働く仲間のリアルな声</h2>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            未経験から始めた人、国家資格を取って挑戦している人、後輩を育てるリーダーなど、<br class="hidden sm:inline" />
+            それぞれの声から西友プラントのリアルな雰囲気を感じてください。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- メンバー1：T.K -->
+          <article class="soft-card rounded-3xl bg-white border border-cream-border overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="bg-air-pale pt-6 pb-3 px-4 flex flex-col items-center border-b border-cream-border">
+                <div class="w-full flex items-center justify-between gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-white text-navy text-[11px] font-extrabold shadow-sm">2023年入社</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-navy text-white text-[11px] font-extrabold">未経験入社</span>
+                </div>
+                <svg viewBox="0 0 180 135" class="w-36 h-28" role="img" aria-label="T.K メンバーイラスト">
+                  <circle cx="90" cy="46" r="22" fill="#FDE6D8" stroke="#122B49" stroke-width="2" />
+                  <path d="M68 42 C68 23, 112 23, 112 42 Z" fill="#122B49" />
+                  <circle cx="82" cy="48" r="2.5" fill="#122B49" />
+                  <circle cx="98" cy="48" r="2.5" fill="#122B49" />
+                  <path d="M83 57 Q90 63 97 57" fill="none" stroke="#122B49" stroke-width="2" stroke-linecap="round" />
+                  <path d="M54 130 C57 92, 71 80, 90 80 C109 80, 123 92, 126 130 Z" fill="#122B49" />
+                </svg>
+              </div>
+
+              <div class="p-5 space-y-3">
+                <div class="flex items-baseline justify-between">
+                  <div class="text-base font-black text-navy">T.K <span class="text-xs font-bold text-slate-500">（20代）</span></div>
+                  <span class="text-xs font-extrabold text-air">設備施工管理</span>
+                </div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-cream border border-cream-border text-[11px] font-bold text-slate-700">
+                  前職：飲食・接客
+                </span>
+                <p class="text-xs text-slate-600 leading-relaxed pt-1">
+                  「建設の知識ゼロでしたが、想像よりずっと穏やかで質問しやすい環境です。関わった商業施設に家族と行けたときは誇らしい気持ちになります！」
+                </p>
+              </div>
+            </div>
+
+            <div class="px-5 py-3.5 border-t border-cream-border flex items-center justify-between text-xs">
+              <button type="button" onclick="openInterviewModal(0)" class="font-extrabold text-air hover:text-navy">
+                インタビュー詳細を読む →
+              </button>
+              <span class="text-[10px] text-slate-400">CMS連動枠</span>
+            </div>
+          </article>
+
+          <!-- メンバー2：M.S -->
+          <article class="soft-card rounded-3xl bg-white border border-cream-border overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="bg-air-pale pt-6 pb-3 px-4 flex flex-col items-center border-b border-cream-border">
+                <div class="w-full flex items-center justify-between gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-white text-navy text-[11px] font-extrabold shadow-sm">2020年入社</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-air text-white text-[11px] font-extrabold">2級資格取得</span>
+                </div>
+                <svg viewBox="0 0 180 135" class="w-36 h-28" role="img" aria-label="M.S メンバーイラスト">
+                  <circle cx="90" cy="46" r="22" fill="#FDE6D8" stroke="#122B49" stroke-width="2" />
+                  <path d="M68 42 C68 23, 112 23, 112 42 Z" fill="#122B49" />
+                  <rect x="74" y="42" width="13" height="10" rx="2" fill="#FFFFFF" stroke="#122B49" stroke-width="1.6" />
+                  <rect x="93" y="42" width="13" height="10" rx="2" fill="#FFFFFF" stroke="#122B49" stroke-width="1.6" />
+                  <line x1="87" y1="47" x2="93" y2="47" stroke="#122B49" stroke-width="1.6" />
+                  <path d="M83 58 Q90 63 97 58" fill="none" stroke="#122B49" stroke-width="2" stroke-linecap="round" />
+                  <path d="M54 130 C57 92, 71 80, 90 80 C109 80, 123 92, 126 130 Z" fill="#1D63B8" stroke="#122B49" stroke-width="1.8" />
+                </svg>
+              </div>
+
+              <div class="p-5 space-y-3">
+                <div class="flex items-baseline justify-between">
+                  <div class="text-base font-black text-navy">M.S <span class="text-xs font-bold text-slate-500">（30代）</span></div>
+                  <span class="text-xs font-extrabold text-air">設備施工管理</span>
+                </div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-cream border border-cream-border text-[11px] font-bold text-slate-700">
+                  前職：ルート営業
+                </span>
+                <p class="text-xs text-slate-600 leading-relaxed pt-1">
+                  「会社の資格支援制度を使って2級管工事施工管理技士を取得！職人さんに『段取り助かるよ』と頼られた瞬間が一番のやりがいです。」
+                </p>
+              </div>
+            </div>
+
+            <div class="px-5 py-3.5 border-t border-cream-border flex items-center justify-between text-xs">
+              <button type="button" onclick="openInterviewModal(1)" class="font-extrabold text-air hover:text-navy">
+                インタビュー詳細を読む →
+              </button>
+              <span class="text-[10px] text-slate-400">CMS連動枠</span>
+            </div>
+          </article>
+
+          <!-- メンバー3：Y.N -->
+          <article class="soft-card rounded-3xl bg-white border border-cream-border overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="bg-air-pale pt-6 pb-3 px-4 flex flex-col items-center border-b border-cream-border">
+                <div class="w-full flex items-center justify-between gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-white text-navy text-[11px] font-extrabold shadow-sm">2015年入社</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-warm text-white text-[11px] font-extrabold">1級資格・育成担当</span>
+                </div>
+                <svg viewBox="0 0 180 135" class="w-36 h-28" role="img" aria-label="Y.N メンバーイラスト">
+                  <circle cx="90" cy="46" r="22" fill="#FDE6D8" stroke="#122B49" stroke-width="2" />
+                  <path d="M68 42 C68 23, 112 23, 112 42 Z" fill="#122B49" />
+                  <circle cx="82" cy="48" r="2.5" fill="#122B49" />
+                  <circle cx="98" cy="48" r="2.5" fill="#122B49" />
+                  <path d="M83 57 Q90 63 97 57" fill="none" stroke="#122B49" stroke-width="2" stroke-linecap="round" />
+                  <path d="M54 130 C57 92, 71 80, 90 80 C109 80, 123 92, 126 130 Z" fill="#122B49" />
+                </svg>
+              </div>
+
+              <div class="p-5 space-y-3">
+                <div class="flex items-baseline justify-between">
+                  <div class="text-base font-black text-navy">Y.N <span class="text-xs font-bold text-slate-500">（40代）</span></div>
+                  <span class="text-xs font-extrabold text-air">施工管理リーダー</span>
+                </div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-cream border border-cream-border text-[11px] font-bold text-slate-700">
+                  1級管工事施工管理技士
+                </span>
+                <p class="text-xs text-slate-600 leading-relaxed pt-1">
+                  「未経験で入ってきた後輩が、数年後に現場を任されて成長していく姿を見るのが一番嬉しい。放置は絶対にしません。何度でも聞いてください！」
+                </p>
+              </div>
+            </div>
+
+            <div class="px-5 py-3.5 border-t border-cream-border flex items-center justify-between text-xs">
+              <button type="button" onclick="openInterviewModal(2)" class="font-extrabold text-air hover:text-navy">
+                インタビュー詳細を読む →
+              </button>
+              <span class="text-[10px] text-slate-400">CMS連動枠</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         10. Requirements & Entry（募集要項 ＋ エントリー導線）
+         ======================================================================== -->
+    <section id="section-jobs" class="bg-white py-16 md:py-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-8">
+          <p class="font-en text-xs font-extrabold tracking-[0.2em] text-air uppercase mb-2">REQUIREMENTS｜募集要項</p>
+          <h2 class="text-2xl sm:text-3xl font-black text-navy">募集職種・募集要項</h2>
+        </div>
+
+        <!-- 募集要項テーブル -->
+        <div class="rounded-3xl bg-white border border-cream-border shadow-sm overflow-hidden mb-8">
+          <div class="bg-cream px-6 py-4 border-b border-cream-border flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-black text-navy">設備施工管理（空調・給排水衛生設備）</h3>
+            <span class="px-3.5 py-1 rounded-full bg-warm text-white text-xs font-extrabold">未経験・若手積極採用中</span>
+          </div>
+          <dl class="divide-y divide-cream-border text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-12 px-6 py-4 gap-1.5">
+              <dt class="sm:col-span-3 font-extrabold text-navy">仕事内容</dt>
+              <dd class="sm:col-span-9 text-slate-700">商業施設・学校・病院・工場などの空調・給排水衛生設備の施工管理（打合せ／工程・安全・品質・原価管理）</dd>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 px-6 py-4 gap-1.5 bg-cream/40">
+              <dt class="sm:col-span-3 font-extrabold text-navy">応募資格</dt>
+              <dd class="sm:col-span-9 text-slate-700">学歴・経験不問（未経験大歓迎／管工事施工管理技士1級・2級をお持ちの方は優遇）</dd>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 px-6 py-4 gap-1.5">
+              <dt class="sm:col-span-3 font-extrabold text-navy">雇用形態</dt>
+              <dd class="sm:col-span-9 text-slate-700">正社員</dd>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 px-6 py-4 gap-1.5 bg-cream/40">
+              <dt class="sm:col-span-3 font-extrabold text-navy">給与・賞与</dt>
+              <dd class="sm:col-span-9 text-slate-700 font-bold">月給21万〜31万円（各種手当含）／ 昇給年1回・賞与年2回（業績による）</dd>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 px-6 py-4 gap-1.5">
+              <dt class="sm:col-span-3 font-extrabold text-navy">勤務地</dt>
+              <dd class="sm:col-span-9 text-slate-700">大阪市を中心に関西一円（転居を伴う転勤原則なし）</dd>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 px-6 py-4 gap-1.5 bg-cream/40">
+              <dt class="sm:col-span-3 font-extrabold text-navy">勤務時間</dt>
+              <dd class="sm:col-span-9 text-slate-700">9:00〜17:30（担当現場により変動あり）</dd>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 px-6 py-4 gap-1.5">
+              <dt class="sm:col-span-3 font-extrabold text-navy">休日・休暇</dt>
+              <dd class="sm:col-span-9 text-slate-700">日・祝・第2/第4土曜／夏期・年末年始・慶弔・有給休暇</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Entry ボックス -->
+        <div class="rounded-[32px] entry-banner-bg text-white p-8 sm:p-12 text-center shadow-lg">
+          <p class="font-en text-xs font-extrabold tracking-[0.22em] text-warm uppercase mb-2">Entry｜エントリーはこちらから</p>
+          <h3 class="text-2xl sm:text-3xl font-black mb-3">
+            まずは話を聞いてみるだけでも歓迎です！
+          </h3>
+          <p class="text-sm text-slate-200 max-w-xl mx-auto leading-relaxed mb-7">
+            仕事のこと、会社の雰囲気、未経験からの成長ステップなど、<br class="hidden sm:inline" />
+            エントリー前に気になっていることもお気軽にご相談ください。
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button
+              type="button"
+              onclick="openEntryModal('entry')"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-9 py-4 rounded-full bg-warm hover:bg-warm-dark text-white text-sm font-extrabold shadow-md transition-all hover:-translate-y-0.5"
+            >
+              <span>Webエントリー（24時間受付）</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              onclick="openEntryModal('casual')"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white/10 hover:bg-white/20 border border-white/30 text-white text-sm font-extrabold transition-colors"
+            >
+              <span>まずは気軽に質問・カジュアル面談</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       フッター
+       ======================================================================== -->
+  <footer class="bg-navy-dark text-slate-300 py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="text-white font-extrabold text-base tracking-tight">西友プラント工業株式会社 採用サイト</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1.5">〒550-0001 大阪府大阪市西区（※仮表記） / TEL：06-0000-0000（平日 9:00〜17:30）</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-5 text-xs font-bold text-slate-300">
+          <a href="#section-vision" onclick="smoothScrollToSection('section-vision'); return false;" class="hover:text-white">私たちのビジョン</a>
+          <a href="#section-work" onclick="smoothScrollToSection('section-work'); return false;" class="hover:text-white">仕事の図鑑</a>
+          <a href="#section-survey" onclick="smoothScrollToSection('section-survey'); return false;" class="hover:text-white">西友の実態調査</a>
+          <a href="#section-benefits" onclick="smoothScrollToSection('section-benefits'); return false;" class="hover:text-white">教育制度・福利厚生</a>
+          <a href="#section-interview" onclick="smoothScrollToSection('section-interview'); return false;" class="hover:text-white">社員インタビュー</a>
+          <a href="#section-jobs" onclick="smoothScrollToSection('section-jobs'); return false;" class="hover:text-white">募集要項</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <span>&copy; SEIYU PLANT CO., LTD. All Rights Reserved.</span>
+        <a href="#top" class="inline-flex items-center gap-1.5 font-en font-extrabold text-white hover:text-warm transition-colors">
+          <span>PAGE TOP</span>
+          <span>↑</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       エントリー＆事前相談モーダル
+       ======================================================================== -->
+  <div id="entry-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-dark/65 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-cream-border overflow-hidden">
+      <div class="bg-navy text-white px-6 py-5 flex items-center justify-between">
+        <div>
+          <div id="modal-badge" class="font-en text-xs font-extrabold tracking-widest text-warm">ENTRY FORM</div>
+          <h3 id="modal-title" class="text-base font-extrabold mt-0.5">Webエントリー（24時間受付）</h3>
+        </div>
+        <button type="button" onclick="closeEntryModal()" aria-label="閉じる" class="p-1.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10">✕</button>
+      </div>
+      <form onsubmit="submitDemoEntry(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-extrabold text-navy mb-1.5">お名前 *</label>
+          <input type="text" required placeholder="例：大阪 太郎" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-navy mb-1.5">メールアドレス *</label>
+          <input type="email" required placeholder="example@email.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-navy mb-1.5">ご希望・ご質問（任意）</label>
+          <textarea rows="3" placeholder="面談希望日や未経験からの進め方など、お気軽にご記入ください。" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeEntryModal()" class="px-4 py-2.5 rounded-full text-xs font-bold text-slate-500 hover:bg-slate-100">キャンセル</button>
+          <button type="submit" class="px-6 py-2.5 rounded-full bg-warm hover:bg-warm-dark text-white text-sm font-extrabold">送信する（デモ）</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       社員インタビュー詳細モーダル（CMS連携イメージ）
+       ======================================================================== -->
+  <div id="interview-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-dark/65 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-cream-border overflow-hidden">
+      <div class="bg-cream px-6 py-5 border-b border-cream-border flex items-center justify-between">
+        <div>
+          <span id="iv-tag" class="px-2.5 py-0.5 rounded-full bg-air-light text-air text-[11px] font-extrabold">2023年入社・未経験</span>
+          <h3 id="iv-name" class="text-lg font-black text-navy mt-1">T.K（20代）｜設備施工管理</h3>
+        </div>
+        <button type="button" onclick="closeInterviewModal()" aria-label="閉じる" class="p-1.5 rounded-xl text-slate-500 hover:text-navy hover:bg-white">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-sm text-slate-700 leading-relaxed">
+        <div>
+          <div class="text-xs font-extrabold text-air mb-1">Q. 入社のきっかけと入社前のギャップは？</div>
+          <p id="iv-q1">前職は飲食・接客業で、建設業界の知識はゼロでした。最初は厳しい世界なのかなと少し不安でしたが、実際は先輩たちがとても穏やかで、図面の見方から一つひとつ丁寧に教えてくれたのが一番の驚きでした。</p>
+        </div>
+        <div>
+          <div class="text-xs font-extrabold text-air mb-1">Q. 今の仕事のやりがいと今後の目標は？</div>
+          <p id="iv-q2">商業施設の空調改修に携わったあと、休日にお店を訪れて涼しく快適な空間を体感したときは本当に嬉しかったです。まずは2級管工事施工管理技士の資格取得を目指して勉強中です！</p>
+        </div>
+        <div class="pt-2 text-right">
+          <button type="button" onclick="closeInterviewModal()" class="px-5 py-2 rounded-full bg-navy text-white text-xs font-extrabold">閉じる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div id="demo-toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-navy text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-full shadow-xl border border-white/15 flex items-center gap-2.5 max-w-sm">
+      <span class="w-2.5 h-2.5 rounded-full bg-warm shrink-0"></span>
+      <span id="demo-toast-msg">通知メッセージ</span>
+    </div>
+  </div>
+
+  <script>
+    /* 手元のMV画像を選択した際に即時プレビュー表示 */
+    function previewCustomMvImage(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const img = document.getElementById('mv-staff-img');
+      const fallback = document.getElementById('mv-staff-fallback');
+      if (img) {
+        img.src = URL.createObjectURL(file);
+        img.style.display = 'block';
+      }
+      if (fallback) {
+        fallback.classList.add('hidden');
+      }
+      showDemoToast('選択した画像をMVに反映しました');
+    }
+
+    function smoothScrollToSection(sectionId) {
+      const target = document.getElementById(sectionId);
+      if (!target) return;
+      const header = document.querySelector('header');
+      const offset = (header ? header.offsetHeight : 72) + 12;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+
+    function toggleFaqItem(idx) {
+      const items = document.querySelectorAll('#faq-list .faq-item');
+      const target = items[idx];
+      if (!target) return;
+      const trigger = target.querySelector('.faq-trigger');
+      const answer = target.querySelector('.faq-answer');
+      const chevron = target.querySelector('.faq-chevron');
+      const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+      trigger.setAttribute('aria-expanded', String(!isOpen));
+      answer.classList.toggle('hidden', isOpen);
+      chevron.classList.toggle('rotate-180', !isOpen);
+    }
+
+    function openEntryModal(mode) {
+      const modal = document.getElementById('entry-modal');
+      document.getElementById('modal-badge').textContent = mode === 'casual' ? 'CASUAL CONTACT' : 'ENTRY FORM';
+      document.getElementById('modal-title').textContent = mode === 'casual' ? 'まずは気軽に質問・カジュアル面談' : 'Webエントリー（24時間受付）';
+      modal.classList.remove('hidden');
+    }
+
+    function closeEntryModal() {
+      document.getElementById('entry-modal').classList.add('hidden');
+    }
+
+    function submitDemoEntry(e) {
+      e.preventDefault();
+      closeEntryModal();
+      e.target.reset();
+      showDemoToast('送信完了しました（※プロトタイプのため実送信は行われません）');
+    }
+
+    const INTERVIEWS = [
+      {
+        tag: '2023年入社・未経験スタート',
+        name: 'T.K（20代）｜設備施工管理',
+        q1: '前職は飲食・接客業で、建設業界の知識はゼロでした。最初は厳しい世界なのかなと少し不安でしたが、実際は先輩たちがとても穏やかで、図面の見方から一つひとつ丁寧に教えてくれたのが一番の驚きでした。',
+        q2: '商業施設の空調改修に携わったあと、休日にお店を訪れて涼しく快適な空間を体感したときは本当に嬉しかったです。まずは2級管工事施工管理技士の資格取得を目指して勉強中です！'
+      },
+      {
+        tag: '2020年入社・2級資格取得',
+        name: 'M.S（30代）｜設備施工管理',
+        q1: '前職はルート営業をしていました。人の話を聞いて段取りを組む経験がそのまま施工管理に活かせています。関西圏の現場が中心で転勤がないので、家族との時間も大切にできています。',
+        q2: '会社の資格支援制度を使って2級管工事施工管理技士に合格しました！現場の職人さんに「段取り助かるよ」と頼られた瞬間が一番のやりがいです。'
+      },
+      {
+        tag: '2015年入社・1級資格・育成リーダー',
+        name: 'Y.N（40代）｜施工管理リーダー',
+        q1: '私自身も若手の頃に先輩からじっくり教えてもらったので、今の若手メンバーにも同じように「分からないことを何度でも聞ける空気」をつくるよう心がけています。',
+        q2: '未経験で入社した後輩が、数年後に現場を任されて生き生きと働いている姿を見るのが一番の喜びです。ぜひ気軽に見学や面談に来てください！'
+      }
+    ];
+
+    function openInterviewModal(index) {
+      const data = INTERVIEWS[index] || INTERVIEWS[0];
+      document.getElementById('iv-tag').textContent = data.tag;
+      document.getElementById('iv-name').textContent = data.name;
+      document.getElementById('iv-q1').textContent = data.q1;
+      document.getElementById('iv-q2').textContent = data.q2;
+      document.getElementById('interview-modal').classList.remove('hidden');
+    }
+
+    function closeInterviewModal() {
+      document.getElementById('interview-modal').classList.add('hidden');
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    let toastTimer = null;
+    function showDemoToast(message) {
+      const toast = document.getElementById('demo-toast');
+      const msgEl = document.getElementById('demo-toast-msg');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2800);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      if (mobileBtn) mobileBtn.addEventListener('click', toggleMobileMenu);
+
+      const entryModal = document.getElementById('entry-modal');
+      if (entryModal) entryModal.addEventListener('click', (e) => { if (e.target === entryModal) closeEntryModal(); });
+
+      const ivModal = document.getElementById('interview-modal');
+      if (ivModal) ivModal.addEventListener('click', (e) => { if (e.target === ivModal) closeInterviewModal(); });
+    });
+  </script>
+</body>
+</html>

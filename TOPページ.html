@@ -1,0 +1,3164 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="craft">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>西友プラント工業株式会社 | コーポレートサイト デザインカンプ</title>
+
+  <!-- Google Fonts: Noto Sans JP / Noto Serif JP / Barlow Condensed / Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. 3つのデザインテーマ定義（CSS Variables）
+          - craft: 案C 現場クラフト（泥臭さ×技術）※初期表示
+          - blue:  案A ブルーベース（設計グリッド×グラデーション）
+          - gold:  案B ウォーム×ブラスゴールド
+       ========================================================================== */
+    :root,
+    [data-theme="craft"] {
+      --primary: #1C2229;
+      --primary-hover: #11151A;
+      --primary-rgb: 28, 34, 41;
+      --accent: #D46524;
+      --accent-sub: #E59242;
+      --accent-rgb: 212, 101, 36;
+      --bg-base: #FFFFFF;
+      --bg-tint: #F4F2EE;
+      --bg-tint-2: #EAE6DF;
+      --footer-bg: #14181D;
+      --text-main: #181D23;
+      --text-body: #3E4650;
+      --text-muted: #68707A;
+      --border-hair: rgba(28, 34, 41, 0.14);
+      --border-strong: rgba(28, 34, 41, 0.32);
+      --watermark-color: rgba(28, 34, 41, 0.045);
+
+      --font-heading: 'Noto Sans JP', sans-serif;
+      --heading-weight: 900;
+      --font-num: 'Barlow Condensed', 'Plus Jakarta Sans', sans-serif;
+      --radius-arch: 0 18px 0 0;
+      --radius-card: 4px;
+
+      /* 背景テクスチャ：極薄設計ドット＋斜線ハッチング（鋼材・構造図質感） */
+      --pattern-bg:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(28, 34, 41, 0.024) 0px,
+          rgba(28, 34, 41, 0.024) 1px,
+          transparent 1px,
+          transparent 14px
+        ),
+        radial-gradient(rgba(28, 34, 41, 0.14) 1.2px, transparent 1.2px);
+      --pattern-size: 22px 22px;
+
+      --mesh-fv:
+        radial-gradient(circle at 82% 20%, rgba(212, 101, 36, 0.13) 0%, transparent 48%),
+        radial-gradient(circle at 14% 85%, rgba(28, 34, 41, 0.07) 0%, transparent 52%),
+        linear-gradient(135deg, #FFFFFF 0%, #F4F2EE 58%, #ECE8E0 100%);
+
+      --recruit-grad:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 1px,
+          transparent 1px,
+          transparent 16px
+        ),
+        linear-gradient(120deg, #161B21 0%, #242C36 55%, #3A261A 100%);
+    }
+
+    [data-theme="blue"] {
+      --primary: #17324A;
+      --primary-hover: #0F2335;
+      --primary-rgb: 23, 50, 74;
+      --accent: #2A76B5;
+      --accent-sub: #3B9AE1;
+      --accent-rgb: 42, 118, 181;
+      --bg-base: #FFFFFF;
+      --bg-tint: #F4F8FB;
+      --bg-tint-2: #E6EFF6;
+      --footer-bg: #112538;
+      --text-main: #15283B;
+      --text-body: #3D5266;
+      --text-muted: #64798D;
+      --border-hair: rgba(23, 50, 74, 0.13);
+      --border-strong: rgba(42, 118, 181, 0.34);
+      --watermark-color: rgba(23, 50, 74, 0.045);
+
+      --font-heading: 'Noto Serif JP', serif;
+      --heading-weight: 700;
+      --font-num: 'Plus Jakarta Sans', sans-serif;
+      --radius-arch: 0 28px 0 0;
+      --radius-card: 0 22px 0 0;
+
+      /* 背景テクスチャ：極薄設計グリッドドット（1.3px径・22pxピッチ） */
+      --pattern-bg: radial-gradient(rgba(23, 50, 74, 0.15) 1.3px, transparent 1.3px);
+      --pattern-size: 22px 22px;
+
+      --mesh-fv:
+        radial-gradient(circle at 80% 18%, rgba(59, 154, 225, 0.16) 0%, transparent 50%),
+        radial-gradient(circle at 16% 84%, rgba(42, 118, 181, 0.09) 0%, transparent 52%),
+        linear-gradient(135deg, #FFFFFF 0%, #F4F8FB 56%, #E8F1F8 100%);
+
+      --recruit-grad:
+        radial-gradient(rgba(255, 255, 255, 0.12) 1.2px, transparent 1.2px),
+        linear-gradient(125deg, #12293E 0%, #1B3E5E 54%, #255D8F 100%);
+    }
+
+    [data-theme="gold"] {
+      --primary: #183249;
+      --primary-hover: #0F2233;
+      --primary-rgb: 24, 50, 73;
+      --accent: #B58952;
+      --accent-sub: #D4B282;
+      --accent-rgb: 181, 137, 82;
+      --bg-base: #FFFFFF;
+      --bg-tint: #F7F6F2;
+      --bg-tint-2: #EDEAE1;
+      --footer-bg: #132434;
+      --text-main: #1C2733;
+      --text-body: #47505A;
+      --text-muted: #707780;
+      --border-hair: rgba(24, 50, 73, 0.13);
+      --border-strong: rgba(181, 137, 82, 0.42);
+      --watermark-color: rgba(181, 137, 82, 0.065);
+
+      --font-heading: 'Noto Serif JP', serif;
+      --heading-weight: 600;
+      --font-num: 'Plus Jakarta Sans', sans-serif;
+      --radius-arch: 0 32px 0 0;
+      --radius-card: 0 24px 0 0;
+
+      /* 背景テクスチャ：建築パース極細ライン＋ウォームグリッド */
+      --pattern-bg: radial-gradient(rgba(181, 137, 82, 0.18) 1.2px, transparent 1.2px);
+      --pattern-size: 24px 24px;
+
+      --mesh-fv:
+        radial-gradient(circle at 82% 22%, rgba(212, 178, 130, 0.22) 0%, transparent 50%),
+        radial-gradient(circle at 18% 82%, rgba(24, 50, 73, 0.07) 0%, transparent 52%),
+        linear-gradient(135deg, #FFFFFF 0%, #F7F6F2 55%, #EFECE3 100%);
+
+      --recruit-grad:
+        linear-gradient(125deg, #14293D 0%, #1F3D58 56%, #4B3D2C 100%);
+    }
+
+    /* ==========================================================================
+       2. ベース＆リセット
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #E3E6EA;
+      color: var(--text-main);
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, p, ul, ol, dl, dt, dd, figure {
+      margin: 0;
+      padding: 0;
+    }
+
+    ul, ol {
+      list-style: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ==========================================================================
+       3. 最上部プレビュー操作バー（#preview-toolbar, height: 52px, z-index: 9999）
+       ========================================================================== */
+    #preview-toolbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      width: 100%;
+      height: 52px;
+      background-color: #14181D;
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      gap: 12px;
+    }
+
+    .toolbar-left,
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .toolbar-left::-webkit-scrollbar,
+    .toolbar-right::-webkit-scrollbar {
+      display: none;
+    }
+
+    .toolbar-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #F8FAFC;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pill-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 4px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      background: transparent;
+      color: #CBD5E1;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 3px;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      color: #FFFFFF;
+    }
+
+    .pill-btn.is-active {
+      background-color: #FFFFFF;
+      color: #14181D;
+      font-weight: 700;
+    }
+
+    .swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* 全体俯瞰モード専用ズームバー */
+    .overview-zoom-bar {
+      display: none;
+      position: fixed;
+      top: 52px;
+      left: 0;
+      z-index: 9990;
+      width: 100%;
+      height: 38px;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #D4DAE2;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 20px;
+      font-size: 11.5px;
+      color: #475569;
+    }
+
+    body.view-overview .overview-zoom-bar {
+      display: flex;
+    }
+
+    .zoom-btns {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .zoom-btn {
+      border: 1px solid #CBD5E1;
+      background-color: #FFFFFF;
+      color: #1E293B;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 3px;
+      transition: all 0.2s ease;
+    }
+
+    .zoom-btn.is-active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       4. ステージ＆表示モード（通常PC 100% / 全体俯瞰 縦長 / SP 375px）
+       ========================================================================== */
+    .stage {
+      width: 100%;
+      padding-top: 52px;
+      min-height: 100vh;
+    }
+
+    body.view-pc {
+      background-color: var(--bg-base);
+    }
+
+    body.view-pc .mockup-outer {
+      width: 100% !important;
+      height: auto !important;
+    }
+
+    body.view-pc .mockup-frame {
+      width: 100%;
+      transform: none !important;
+    }
+
+    /* 全体俯瞰（縦長）モード */
+    body.view-overview {
+      background-color: #E3E6EA;
+    }
+
+    body.view-overview .stage {
+      padding-top: 112px;
+      padding-bottom: 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .mockup-outer {
+      position: relative;
+      width: 100%;
+    }
+
+    body.view-overview .mockup-outer {
+      margin: 0 auto;
+    }
+
+    .mockup-frame {
+      width: 100%;
+      background-color: var(--bg-base);
+      position: relative;
+    }
+
+    body.view-overview .mockup-frame {
+      width: 1280px;
+      transform-origin: top left;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(28, 34, 41, 0.22);
+      box-shadow: 0 30px 72px rgba(20, 24, 29, 0.18), 0 6px 18px rgba(20, 24, 29, 0.08);
+    }
+
+    body.view-overview .site-header {
+      position: relative;
+      top: 0;
+    }
+
+    .browser-chrome {
+      display: none;
+      height: 36px;
+      background-color: #F1F5F9;
+      border-bottom: 1px solid #CBD5E1;
+      padding: 0 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    body.view-overview .browser-chrome {
+      display: flex;
+    }
+
+    .chrome-dots {
+      display: flex;
+      gap: 6px;
+      width: 64px;
+    }
+
+    .chrome-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: #CBD5E1;
+    }
+
+    .chrome-url {
+      flex: 1;
+      max-width: 440px;
+      height: 22px;
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      color: #64748B;
+    }
+
+    /* SP表示（375px）モード */
+    body.view-sp {
+      background-color: #E3E6EA;
+    }
+
+    body.view-sp .stage {
+      padding-top: 76px;
+      padding-bottom: 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    body.view-sp .mockup-outer {
+      width: 375px !important;
+      height: auto !important;
+    }
+
+    body.view-sp .mockup-frame {
+      width: 375px;
+      transform: none !important;
+      border: 6px solid #14181D;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 24px 56px rgba(20, 24, 29, 0.24);
+    }
+
+    /* ==========================================================================
+       5. 共通レイアウト・見出し・ボタン
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 32px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section {
+      padding: 96px 0;
+      position: relative;
+      overflow: hidden;
+      scroll-margin-top: 124px;
+    }
+
+    .section-base {
+      background-color: var(--bg-base);
+    }
+
+    .section-tint {
+      background-color: var(--bg-tint);
+    }
+
+    .section-pattern {
+      background-color: var(--bg-tint);
+      background-image: var(--pattern-bg);
+      background-size: var(--pattern-size);
+    }
+
+    /* 背景透かしタイポグラフィ */
+    .bg-watermark {
+      position: absolute;
+      top: 24px;
+      right: -12px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(88px, 12vw, 168px);
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: 0.04em;
+      color: var(--watermark-color);
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+      white-space: nowrap;
+    }
+
+    .sec-head {
+      margin-bottom: 48px;
+    }
+
+    .sec-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .sec-kicker::before {
+      content: "";
+      display: inline-block;
+      width: 26px;
+      height: 2px;
+      background-color: var(--accent);
+    }
+
+    .sec-title {
+      font-family: var(--font-heading);
+      font-size: clamp(26px, 2.8vw, 34px);
+      font-weight: var(--heading-weight);
+      line-height: 1.35;
+      letter-spacing: 0.05em;
+      color: var(--text-main);
+    }
+
+    /* 建築的片側角丸ボタン */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 15px 28px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      border-radius: var(--radius-arch);
+      border: 1.5px solid var(--primary);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn .arrow {
+      transition: transform 0.25s ease;
+    }
+
+    .btn:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 10px 24px rgba(var(--primary-rgb), 0.16);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+      box-shadow: 0 10px 24px rgba(var(--accent-rgb), 0.24);
+    }
+
+    .btn-accent:hover {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: rgba(255, 255, 255, 0.94);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost-white {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-ghost-white:hover {
+      background-color: #FFFFFF;
+      color: var(--primary);
+      border-color: #FFFFFF;
+    }
+
+    /* スクロールフェードアニメーション */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fade-up.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       6. 01. ヘッダー（HEADER）
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 52px;
+      z-index: 1500;
+      width: 100%;
+      height: 74px;
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-hair);
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      width: 100%;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .brand-emblem {
+      width: 34px;
+      height: 34px;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .brand-texts {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-name {
+      font-family: var(--font-heading);
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+    }
+
+    .brand-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 1.8vw, 26px);
+    }
+
+    .header-nav a {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      padding: 4px 0;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .header-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    .header-nav a:hover {
+      color: var(--accent);
+    }
+
+    .header-nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .header-ctas {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .h-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 18px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius-arch);
+      border: 1.5px solid var(--primary);
+      white-space: nowrap;
+      transition: all 0.22s ease;
+    }
+
+    .h-btn-recruit {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .h-btn-recruit:hover {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .h-btn-contact {
+      background-color: #FFFFFF;
+      color: var(--primary);
+    }
+
+    .h-btn-contact:hover {
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .sp-menu-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 3px;
+      padding: 8px 13px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .sp-drawer {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background-color: #FFFFFF;
+      border-bottom: 1px solid var(--border-hair);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14);
+      padding: 16px 24px 28px;
+      z-index: 1490;
+    }
+
+    .sp-drawer.is-open {
+      display: block;
+    }
+
+    .sp-drawer-list {
+      margin-bottom: 18px;
+    }
+
+    .sp-drawer-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 4px;
+      border-bottom: 1px solid var(--border-hair);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .sp-drawer-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       7. 02. ファーストビュー（FIRST VIEW｜立体アイソメ図解＋現場職人写真コラージュ）
+       ========================================================================== */
+    .fv-section {
+      position: relative;
+      background: var(--mesh-fv);
+      border-bottom: 1px solid var(--border-hair);
+      padding: 68px 0 88px;
+      overflow: hidden;
+    }
+
+    .fv-pattern-layer {
+      position: absolute;
+      inset: 0;
+      background-image: var(--pattern-bg);
+      background-size: var(--pattern-size);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .fv-grid {
+      display: grid;
+      grid-template-columns: 44fr 56fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .fv-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background-color: rgba(var(--accent-rgb), 0.1);
+      border-left: 3px solid var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 20px;
+    }
+
+    .fv-title {
+      font-family: var(--font-heading);
+      font-size: clamp(30px, 3.3vw, 44px);
+      font-weight: var(--heading-weight);
+      line-height: 1.32;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      margin-bottom: 18px;
+    }
+
+    .fv-title .accent-word {
+      color: var(--accent);
+    }
+
+    .fv-lead {
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.85;
+      color: var(--text-body);
+      margin-bottom: 34px;
+    }
+
+    .fv-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* 右カラム：立体アイソメ＋実写写真2枚コラージュ＋浮遊ステータスカード2枚 */
+    .fv-collage {
+      position: relative;
+      min-height: 450px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fv-iso-stage {
+      width: 92%;
+      background-color: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      box-shadow: 0 22px 50px rgba(var(--primary-rgb), 0.1);
+    }
+
+    .fv-iso-svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .anim-flow {
+      stroke-dasharray: 6 6;
+      animation: dashMove 1.8s linear infinite;
+    }
+
+    .anim-flow-slow {
+      stroke-dasharray: 4 6;
+      animation: dashMove 2.5s linear infinite;
+    }
+
+    @keyframes dashMove {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+
+    /* コラージュ写真1（右上：現場職人・エンジニア） */
+    .fv-photo-1 {
+      position: absolute;
+      top: -14px;
+      right: -8px;
+      width: 184px;
+      height: 126px;
+      border-radius: var(--radius-arch);
+      overflow: hidden;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 14px 32px rgba(var(--primary-rgb), 0.18);
+      background-color: var(--bg-tint-2);
+      z-index: 3;
+    }
+
+    /* コラージュ写真2（左下：現場作業・配管点検） */
+    .fv-photo-2 {
+      position: absolute;
+      bottom: -16px;
+      left: -10px;
+      width: 196px;
+      height: 132px;
+      border-radius: var(--radius-arch);
+      overflow: hidden;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 14px 32px rgba(var(--primary-rgb), 0.18);
+      background-color: var(--bg-tint-2);
+      z-index: 3;
+    }
+
+    .fv-photo-1 img,
+    .fv-photo-2 img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* 浮遊ステータスカード2枚 */
+    .fv-hud-1 {
+      position: absolute;
+      top: 18px;
+      left: -12px;
+      z-index: 4;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      padding: 11px 16px;
+      border-radius: var(--radius-arch);
+      border-left: 3px solid var(--accent);
+      box-shadow: 0 12px 28px rgba(var(--primary-rgb), 0.24);
+    }
+
+    .fv-hud-2 {
+      position: absolute;
+      bottom: 12px;
+      right: -6px;
+      z-index: 4;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      color: var(--text-main);
+      padding: 11px 16px;
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-arch);
+      box-shadow: 0 12px 28px rgba(var(--primary-rgb), 0.14);
+    }
+
+    .hud-kicker {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--accent-sub);
+      margin-bottom: 2px;
+    }
+
+    .fv-hud-2 .hud-kicker {
+      color: var(--accent);
+    }
+
+    .hud-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    /* ==========================================================================
+       8. 03. 数字で見る当社（DATA｜段違いスタガード5指標インフォグラフィック）
+       ========================================================================== */
+    .data-stagger-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+      padding-bottom: 28px;
+    }
+
+    .data-card {
+      background-color: var(--bg-base);
+      border: 1px solid var(--border-hair);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--radius-card);
+      padding: 24px 18px;
+      box-shadow: 0 10px 28px rgba(var(--primary-rgb), 0.06);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* 段違いスタガード配置 */
+    .data-card:nth-child(even) {
+      transform: translateY(24px);
+    }
+
+    .data-card:hover {
+      border-top-color: var(--accent);
+    }
+
+    .data-card-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .data-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .data-chart-box {
+      width: 100%;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .data-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 3px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .data-value {
+      font-family: var(--font-num);
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.0;
+    }
+
+    .data-unit {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .data-desc {
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       9. 04. 事業案内（BUSINESS｜ワンストップフロー帯＋非対称レイヤー3事業）
+       ========================================================================== */
+    .flow-banner {
+      display: grid;
+      grid-template-columns: 1fr 44px 1fr 44px 1fr;
+      align-items: center;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border-radius: var(--radius-arch);
+      padding: 24px 32px;
+      margin-bottom: 52px;
+      box-shadow: 0 14px 34px rgba(var(--primary-rgb), 0.16);
+    }
+
+    .flow-node {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .flow-node-badge {
+      width: 42px;
+      height: 42px;
+      background-color: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: var(--radius-arch);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-sub);
+      flex-shrink: 0;
+    }
+
+    .flow-node-step {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--accent-sub);
+    }
+
+    .flow-node-label {
+      font-family: var(--font-heading);
+      font-size: 17px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .flow-sep {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-sub);
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    /* 下部：非対称レイヤー3事業 */
+    .biz-layers {
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    .biz-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .biz-photo-box {
+      position: relative;
+      width: 56%;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      background-color: var(--bg-tint-2);
+      border: 1px solid var(--border-hair);
+      box-shadow: 0 16px 38px rgba(var(--primary-rgb), 0.1);
+      flex-shrink: 0;
+    }
+
+    .biz-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .biz-row:hover .biz-photo-box img {
+      transform: scale(1.04);
+    }
+
+    /* 立体アイソメバッジ */
+    .biz-iso-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 64px;
+      height: 64px;
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-arch);
+      padding: 8px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .biz-panel {
+      position: relative;
+      z-index: 2;
+      width: 50%;
+      margin-left: -6%;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-hair);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-card);
+      padding: 32px 34px;
+      box-shadow: 0 18px 42px rgba(var(--primary-rgb), 0.09);
+    }
+
+    .biz-row.is-reverse {
+      justify-content: flex-end;
+    }
+
+    .biz-row.is-reverse .biz-photo-box {
+      order: 2;
+    }
+
+    .biz-row.is-reverse .biz-panel {
+      order: 1;
+      margin-left: 0;
+      margin-right: -6%;
+    }
+
+    .biz-num {
+      font-family: var(--font-num);
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .biz-title {
+      font-family: var(--font-heading);
+      font-size: 22px;
+      font-weight: var(--heading-weight);
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .biz-catch {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-body);
+      margin-bottom: 18px;
+    }
+
+    .biz-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .biz-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background-color: var(--bg-tint);
+      border: 1px solid var(--border-hair);
+      padding: 4px 11px;
+      border-radius: 3px;
+    }
+
+    /* ==========================================================================
+       10. 05. 施工実績（WORKS｜段違いスタガード3列＋フォールバックSVG）
+       ========================================================================== */
+    .works-stagger-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      align-items: start;
+      padding-bottom: 32px;
+    }
+
+    .work-card {
+      background-color: var(--bg-base);
+      border: 1px solid var(--border-hair);
+      border-bottom: 3px solid var(--primary);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(var(--primary-rgb), 0.06);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .work-card:nth-child(2) {
+      transform: translateY(28px);
+    }
+
+    .work-card:hover {
+      border-bottom-color: var(--accent);
+      box-shadow: 0 22px 48px rgba(var(--primary-rgb), 0.15);
+    }
+
+    .work-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background-color: var(--bg-tint-2);
+    }
+
+    .work-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .work-card:hover .work-media img {
+      transform: scale(1.06);
+    }
+
+    .work-fallback-svg {
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    .work-media.is-fallback img {
+      display: none;
+    }
+
+    .work-media.is-fallback .work-fallback-svg {
+      display: block;
+    }
+
+    .work-cat-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: var(--radius-arch);
+    }
+
+    .work-body {
+      padding: 22px 22px 24px;
+    }
+
+    .work-spec-meta {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .work-title {
+      font-family: var(--font-heading);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .work-equip-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .work-equip-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background-color: rgba(var(--accent-rgb), 0.08);
+      padding: 2px 9px;
+      border-radius: 3px;
+    }
+
+    /* 施工実績セクション下部：詳細一覧ページへの強調CTAバナー */
+    .works-more-panel {
+      margin-top: 36px;
+      background: linear-gradient(120deg, var(--primary) 0%, var(--primary-hover) 100%);
+      color: #FFFFFF;
+      border-left: 6px solid var(--accent);
+      border-radius: var(--radius-card);
+      padding: 32px 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      box-shadow: 0 18px 42px rgba(var(--primary-rgb), 0.18);
+    }
+
+    .works-more-kicker {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      color: var(--accent-sub);
+      margin-bottom: 6px;
+    }
+
+    .works-more-title {
+      font-family: var(--font-heading);
+      font-size: 21px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+
+    .works-more-desc {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    /* ==========================================================================
+       11. 06. 採用情報（RECRUIT｜重厚テーマダーク＋制度4点＋職人＆若手写真コラージュ）
+       ========================================================================== */
+    .recruit-section {
+      position: relative;
+      background: var(--recruit-grad);
+      background-size: 22px 22px, cover;
+      color: #FFFFFF;
+      padding: 104px 0;
+      overflow: hidden;
+      scroll-margin-top: 124px;
+    }
+
+    .recruit-section .sec-kicker {
+      color: var(--accent-sub);
+    }
+
+    .recruit-section .sec-title {
+      color: #FFFFFF;
+    }
+
+    .recruit-top-grid {
+      display: grid;
+      grid-template-columns: 54fr 46fr;
+      gap: 44px;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+
+    .recruit-lead {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.9;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 28px;
+    }
+
+    /* 制度カード4点 */
+    .perks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .perk-card {
+      background-color: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-left: 3px solid var(--accent-sub);
+      border-radius: var(--radius-arch);
+      padding: 18px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .perk-icon {
+      width: 26px;
+      height: 26px;
+      color: var(--accent-sub);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .perk-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.4;
+      margin-bottom: 3px;
+    }
+
+    .perk-sub {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.76);
+    }
+
+    /* 右側：職人＆若手社員の2枚段違いコラージュ */
+    .recruit-collage {
+      position: relative;
+      height: 360px;
+    }
+
+    .rec-photo-a {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 64%;
+      height: 240px;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.32);
+    }
+
+    .rec-photo-b {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 62%;
+      height: 225px;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      border: 3px solid var(--accent-sub);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.36);
+      z-index: 2;
+    }
+
+    .rec-photo-a img,
+    .rec-photo-b img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .recruit-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* ==========================================================================
+       12. 07. 会社概要・お知らせ（COMPANY & NEWS｜2カラム構成）
+       ========================================================================== */
+    .company-news-grid {
+      display: grid;
+      grid-template-columns: 52fr 48fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .company-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 2px solid var(--primary);
+    }
+
+    .company-table th,
+    .company-table td {
+      padding: 14px 10px;
+      border-bottom: 1px solid var(--border-hair);
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    .company-table th {
+      width: 28%;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .company-table td {
+      color: var(--text-main);
+    }
+
+    .news-list {
+      border-top: 2px solid var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .news-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 18px 8px;
+      border-bottom: 1px solid var(--border-hair);
+      transition: background-color 0.2s ease, padding-left 0.2s ease;
+    }
+
+    .news-row:hover {
+      background-color: var(--bg-tint);
+      padding-left: 14px;
+    }
+
+    .news-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .news-date {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .news-cat {
+      font-size: 11px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background-color: var(--accent);
+      padding: 1px 10px;
+      border-radius: 2px;
+    }
+
+    .news-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    .news-more-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary);
+      border-bottom: 1.5px solid var(--accent);
+      padding-bottom: 3px;
+    }
+
+    /* ==========================================================================
+       13. 08. お問い合わせ・フッター（CONTACT & FOOTER）
+       ========================================================================== */
+    .contact-cta-section {
+      background-color: var(--bg-tint);
+      background-image: var(--pattern-bg);
+      background-size: var(--pattern-size);
+      border-top: 1px solid var(--border-hair);
+      padding: 76px 0;
+      scroll-margin-top: 124px;
+    }
+
+    .contact-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-hair);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius-card);
+      padding: 40px 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 32px;
+      box-shadow: 0 16px 40px rgba(var(--primary-rgb), 0.08);
+    }
+
+    .contact-card .sec-head {
+      margin-bottom: 8px;
+    }
+
+    .contact-sub {
+      font-size: 14px;
+      color: var(--text-body);
+    }
+
+    .contact-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+
+    .contact-tel-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-tel {
+      font-family: var(--font-num);
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .contact-hours {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .site-footer {
+      background-color: var(--footer-bg);
+      color: #FFFFFF;
+      padding: 56px 0 32px;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand .brand-emblem {
+      color: var(--accent-sub);
+    }
+
+    .footer-brand .brand-name {
+      color: #FFFFFF;
+    }
+
+    .footer-addr {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .footer-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 22px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .footer-nav a:hover {
+      color: var(--accent-sub);
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    /* トースト通知 */
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 9998;
+      background-color: #14181D;
+      color: #FFFFFF;
+      border-left: 3px solid var(--accent);
+      font-size: 13px;
+      padding: 12px 20px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       14. レスポンシブ & SP表示（375px）強制スタイル
+       ========================================================================== */
+    @media (max-width: 1180px) {
+      .toolbar-title { display: none; }
+    }
+
+    @media (max-width: 1024px) {
+      body.view-pc .header-nav,
+      body.view-pc .header-ctas { display: none; }
+      body.view-pc .sp-menu-btn { display: inline-flex; }
+      body.view-pc .data-stagger-grid { grid-template-columns: repeat(3, 1fr); padding-bottom: 0; }
+      body.view-pc .data-card:nth-child(even) { transform: none; }
+    }
+
+    @media (max-width: 768px) {
+      body.view-pc .container { padding: 0 20px; }
+      body.view-pc .section { padding: 64px 0; }
+      body.view-pc .fv-grid { grid-template-columns: 1fr; gap: 36px; }
+      body.view-pc .fv-collage { min-height: auto; padding: 18px 0; }
+      body.view-pc .fv-photo-1,
+      body.view-pc .fv-photo-2 { width: 136px; height: 94px; }
+      body.view-pc .data-stagger-grid { grid-template-columns: repeat(2, 1fr); }
+      body.view-pc .flow-banner { grid-template-columns: 1fr; gap: 14px; }
+      body.view-pc .flow-sep { transform: rotate(90deg); }
+      body.view-pc .biz-row,
+      body.view-pc .biz-row.is-reverse { flex-direction: column; }
+      body.view-pc .biz-photo-box { width: 100%; order: 1 !important; }
+      body.view-pc .biz-panel { width: 92%; margin: -28px auto 0 !important; padding: 24px 20px; order: 2 !important; }
+      body.view-pc .works-stagger-grid,
+      body.view-pc .recruit-top-grid,
+      body.view-pc .company-news-grid { grid-template-columns: 1fr; padding-bottom: 0; }
+      body.view-pc .work-card:nth-child(2) { transform: none; }
+      body.view-pc .contact-card { padding: 28px 22px; }
+    }
+
+    /* SP表示（375px）強制スタイル */
+    body.view-sp .site-header { position: relative; top: 0; height: 66px; }
+    body.view-sp .header-inner { padding: 0 18px; }
+    body.view-sp .brand-name { font-size: 14.5px; }
+    body.view-sp .brand-en { display: none; }
+    body.view-sp .header-nav,
+    body.view-sp .header-ctas { display: none; }
+    body.view-sp .sp-menu-btn { display: inline-flex; }
+    body.view-sp .container { padding: 0 18px; }
+    body.view-sp .section { padding: 60px 0; }
+    body.view-sp .sec-head { margin-bottom: 30px; }
+    body.view-sp .sec-title { font-size: 24px; }
+    body.view-sp .fv-section { padding: 40px 0 56px; }
+    body.view-sp .fv-grid { grid-template-columns: 1fr; gap: 32px; }
+    body.view-sp .fv-title { font-size: 27px; }
+    body.view-sp .fv-lead { font-size: 14px; margin-bottom: 24px; }
+    body.view-sp .fv-btns { flex-direction: column; gap: 10px; }
+    body.view-sp .fv-btns .btn { width: 100%; }
+    body.view-sp .fv-collage { min-height: auto; padding: 24px 0; }
+    body.view-sp .fv-iso-stage { width: 100%; padding: 12px; }
+    body.view-sp .fv-photo-1 { width: 118px; height: 82px; top: -8px; right: 0; }
+    body.view-sp .fv-photo-2 { width: 124px; height: 86px; bottom: -8px; left: 0; }
+    body.view-sp .fv-hud-1 { top: -4px; left: 0; padding: 7px 10px; }
+    body.view-sp .fv-hud-2 { bottom: -4px; right: 0; padding: 7px 10px; }
+    body.view-sp .hud-label { font-size: 11px; }
+    body.view-sp .data-stagger-grid { grid-template-columns: 1fr 1fr; gap: 12px; padding-bottom: 0; }
+    body.view-sp .data-card { padding: 18px 14px; }
+    body.view-sp .data-card:nth-child(even) { transform: none; }
+    body.view-sp .data-value { font-size: 32px; }
+    body.view-sp .flow-banner { grid-template-columns: 1fr; gap: 12px; padding: 20px; margin-bottom: 36px; }
+    body.view-sp .flow-sep { transform: rotate(90deg); }
+    body.view-sp .biz-layers { gap: 36px; }
+    body.view-sp .biz-row,
+    body.view-sp .biz-row.is-reverse { flex-direction: column; }
+    body.view-sp .biz-photo-box { width: 100%; order: 1 !important; }
+    body.view-sp .biz-panel { width: 92%; margin: -24px auto 0 !important; padding: 22px 18px; order: 2 !important; }
+    body.view-sp .biz-title { font-size: 19px; }
+    body.view-sp .works-stagger-grid { grid-template-columns: 1fr; gap: 22px; padding-bottom: 0; }
+    body.view-sp .work-card:nth-child(2) { transform: none; }
+    body.view-sp .works-more-panel { padding: 22px 18px; margin-top: 24px; }
+    body.view-sp .works-more-panel .btn { width: 100%; }
+    body.view-sp .recruit-section { padding: 64px 0; }
+    body.view-sp .recruit-top-grid { grid-template-columns: 1fr; gap: 28px; margin-bottom: 32px; }
+    body.view-sp .perks-grid { grid-template-columns: 1fr; }
+    body.view-sp .recruit-collage { height: 260px; }
+    body.view-sp .rec-photo-a { height: 180px; }
+    body.view-sp .rec-photo-b { height: 170px; }
+    body.view-sp .recruit-cta-row { flex-direction: column; }
+    body.view-sp .recruit-cta-row .btn { width: 100%; }
+    body.view-sp .company-news-grid { grid-template-columns: 1fr; gap: 36px; }
+    body.view-sp .company-table th,
+    body.view-sp .company-table td { display: block; width: 100%; padding: 8px 4px; }
+    body.view-sp .company-table th { border-bottom: none; padding-bottom: 2px; }
+    body.view-sp .contact-cta-section { padding: 56px 0; }
+    body.view-sp .contact-card { padding: 26px 20px; }
+    body.view-sp .contact-actions { flex-direction: column; align-items: flex-start; width: 100%; gap: 18px; }
+    body.view-sp .contact-tel { font-size: 28px; }
+    body.view-sp .contact-actions .btn { width: 100%; }
+
+    /* ==========================================================================
+       15. PDF出力・印刷専用スタイル（@media print｜HTMLのレイアウト・配色を完全保持）
+       ========================================================================== */
+    @page {
+      size: A3 portrait;
+      margin: 8mm;
+    }
+
+    @media print {
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background-color: #FFFFFF !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      /* 操作バー・ブラウザ枠・トーストを非表示 */
+      #preview-toolbar,
+      .overview-zoom-bar,
+      .browser-chrome,
+      .toast {
+        display: none !important;
+      }
+
+      .stage {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        display: block !important;
+      }
+
+      .mockup-outer,
+      .mockup-frame {
+        width: 100% !important;
+        height: auto !important;
+        transform: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+
+      .site-header {
+        position: relative !important;
+        top: 0 !important;
+        backdrop-filter: none !important;
+        background-color: #FFFFFF !important;
+      }
+
+      /* スクロール前でも全セクションを確実に描画 */
+      .fade-up {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      /* PDFエンジンでのぼかし透過バグを防止 */
+      .fv-iso-stage,
+      .fv-hud-2,
+      .biz-iso-badge,
+      .biz-panel {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background-color: #FFFFFF !important;
+      }
+
+      .perk-card {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background-color: rgba(255, 255, 255, 0.14) !important;
+      }
+
+      .section {
+        padding: 64px 0 !important;
+      }
+
+      /* カードや重要ブロックがページ境界で途中切断されるのを防止 */
+      .fv-section,
+      .data-card,
+      .flow-banner,
+      .biz-row,
+      .work-card,
+      .works-more-panel,
+      .recruit-section,
+      .company-news-grid,
+      .contact-card,
+      .site-footer {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="view-pc">
+
+  <!-- ======================================================================
+       1. 最上部プレビュー操作バー（#preview-toolbar, height: 52px, z-index: 9999）
+       ====================================================================== -->
+  <div id="preview-toolbar" role="region" aria-label="デザインカンプ切替バー">
+    <div class="toolbar-left">
+      <span class="toolbar-title">西友プラント工業様 TOPデザインカンプ</span>
+      <div class="pill-switch" role="group" aria-label="デザインテーマ切替">
+        <button type="button" class="pill-btn is-active" data-theme-select="craft">
+          <span class="swatch" style="background:#D46524;"></span>案C：現場クラフト（泥臭さ×技術）
+        </button>
+        <button type="button" class="pill-btn" data-theme-select="blue">
+          <span class="swatch" style="background:#2A76B5;"></span>案A：ブルーベース（設計グリッド）
+        </button>
+        <button type="button" class="pill-btn" data-theme-select="gold">
+          <span class="swatch" style="background:#B58952;"></span>案B：ウォーム×ブラスゴールド
+        </button>
+      </div>
+    </div>
+
+    <div class="toolbar-right">
+      <div class="pill-switch" role="group" aria-label="表示モード切替">
+        <button type="button" class="pill-btn is-active" data-view-select="pc">通常PC (100%)</button>
+        <button type="button" class="pill-btn" data-view-select="overview">全体俯瞰 (縦長)</button>
+        <button type="button" class="pill-btn" data-view-select="sp">SP表示 (375px)</button>
+      </div>
+      <button type="button" id="btn-print-pdf" class="pill-btn" style="background-color:#D46524;color:#FFFFFF;font-weight:700;padding:5px 12px;">
+        PDF出力 / 印刷
+      </button>
+    </div>
+  </div>
+
+  <!-- 全体俯瞰モード専用ズームバー -->
+  <div class="overview-zoom-bar" role="region" aria-label="俯瞰ズーム操作">
+    <span>俯瞰ズーム倍率：</span>
+    <div class="zoom-btns">
+      <button type="button" class="zoom-btn is-active" data-zoom-select="fit">Fit</button>
+      <button type="button" class="zoom-btn" data-zoom-select="0.45">45%</button>
+      <button type="button" class="zoom-btn" data-zoom-select="0.60">60%</button>
+      <button type="button" class="zoom-btn" data-zoom-select="0.75">75%</button>
+    </div>
+    <span id="zoom-status-text">自動調整</span>
+  </div>
+
+  <!-- ======================================================================
+       メインステージ
+       ====================================================================== -->
+  <div class="stage">
+    <div id="mockup-outer" class="mockup-outer">
+      <div id="mockup-frame" class="mockup-frame">
+
+        <!-- 全体俯瞰用ブラウザ枠バー -->
+        <div class="browser-chrome" aria-hidden="true">
+          <div class="chrome-dots"><span></span><span></span><span></span></div>
+          <div class="chrome-url">https://seiyu-plant.co.jp/</div>
+          <div style="width:64px;"></div>
+        </div>
+
+        <!-- ====================================================================
+             01. ヘッダー（HEADER）
+             ==================================================================== -->
+        <header class="site-header" id="top">
+          <div class="header-inner">
+            <a href="#top" class="brand">
+              <!-- 幾何学配管・建築エンブレムSVGロゴ -->
+              <svg class="brand-emblem" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="30" height="30" stroke="currentColor" stroke-width="2" />
+                <path d="M10 27V10H20L26 16V27" stroke="currentColor" stroke-width="2" />
+                <path d="M10 18H26" stroke="var(--accent)" stroke-width="2" />
+                <circle cx="18" cy="18" r="2.5" fill="var(--accent)" />
+              </svg>
+              <div class="brand-texts">
+                <span class="brand-name">西友プラント工業株式会社</span>
+                <span class="brand-en">SEIYU PLANT KOGYO</span>
+              </div>
+            </a>
+
+            <nav class="header-nav" aria-label="グローバルナビゲーション">
+              <a href="#data">数字で見る</a>
+              <a href="#business">事業案内</a>
+              <a href="#works">施工実績</a>
+              <a href="#recruit">採用情報</a>
+              <a href="#company">会社概要</a>
+            </nav>
+
+            <div class="header-ctas">
+              <a href="#recruit" class="h-btn h-btn-recruit">採用情報</a>
+              <a href="#contact" class="h-btn h-btn-contact">お問い合わせ</a>
+            </div>
+
+            <button type="button" id="sp-menu-btn" class="sp-menu-btn" aria-expanded="false" aria-controls="sp-drawer">
+              <span id="sp-menu-label">MENU</span>
+            </button>
+          </div>
+
+          <!-- SPドロワー -->
+          <div id="sp-drawer" class="sp-drawer">
+            <nav class="sp-drawer-list" aria-label="モバイルナビゲーション">
+              <a href="#data" class="sp-drawer-link"><span>数字で見る</span><span>→</span></a>
+              <a href="#business" class="sp-drawer-link"><span>事業案内</span><span>→</span></a>
+              <a href="#works" class="sp-drawer-link"><span>施工実績</span><span>→</span></a>
+              <a href="#recruit" class="sp-drawer-link"><span>採用情報</span><span>→</span></a>
+              <a href="#company" class="sp-drawer-link"><span>会社概要</span><span>→</span></a>
+            </nav>
+            <div class="sp-drawer-btns">
+              <a href="#recruit" class="h-btn h-btn-recruit sp-drawer-close">採用情報</a>
+              <a href="#contact" class="h-btn h-btn-contact sp-drawer-close">お問い合わせ</a>
+            </div>
+          </div>
+        </header>
+
+        <main>
+          <!-- ==================================================================
+               02. ファーストビュー（FIRST VIEW）
+               ================================================================== -->
+          <section id="fv" class="fv-section">
+            <div class="fv-pattern-layer" aria-hidden="true"></div>
+            <div class="container">
+              <div class="fv-grid">
+                <!-- 左カラム -->
+                <div>
+                  <div class="fv-badge" id="fv-badge-text">現場の誇りと確かな技術で、街のインフラを支える。</div>
+                  <h1 class="fv-title">街の快適を、<br /><span class="accent-word">裏側</span>からデザインする。</h1>
+                  <p class="fv-lead">
+                    オフィスビルから大型工場プラントまで、空調・配管設備の設計・施工・保守を一貫対応。現場で培った確かな技術力で、快適で止まらない空間を支えます。
+                  </p>
+                  <div class="fv-btns">
+                    <a href="#business" class="btn btn-primary">
+                      <span>事業案内を見る</span>
+                      <span class="arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a href="#recruit" class="btn btn-accent">
+                      <span>採用情報を見る</span>
+                      <span class="arrow" aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- 右カラム：立体アイソメ図解＋現場写真2枚コラージュ＋浮遊ステータスカード2枚 -->
+                <div class="fv-collage">
+                  <!-- 浮遊ステータスカード1 -->
+                  <div class="fv-hud-1">
+                    <p class="hud-kicker" id="hud1-kicker">FIELD PRIDE</p>
+                    <p class="hud-label" id="hud1-label">現場主義の徹底</p>
+                  </div>
+
+                  <!-- コラージュ写真1（右上） -->
+                  <div class="fv-photo-1">
+                    <img
+                      id="fv-img-1"
+                      src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=80"
+                      alt="現場で配管・バルブを点検する技術者"
+                      onerror="this.src='https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=700&q=80';"
+                    />
+                  </div>
+
+                  <!-- 中央：立体建築アイソメトリック図解SVG -->
+                  <div class="fv-iso-stage">
+                    <svg class="fv-iso-svg" viewBox="0 0 560 360" fill="none" role="img" aria-label="オフィスビルとプラント棟の立体アイソメトリック空調・配管図解">
+                      <defs>
+                        <linearGradient id="svgGradPrimary" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#1C2229" stop-opacity="0.16" />
+                          <stop offset="100%" stop-color="#1C2229" stop-opacity="0.04" />
+                        </linearGradient>
+                        <linearGradient id="svgGradAccent" x1="0" y1="0" x2="1" y2="0">
+                          <stop offset="0%" stop-color="#D46524" />
+                          <stop offset="100%" stop-color="#E59242" />
+                        </linearGradient>
+                        <linearGradient id="svgGradRoof" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#D46524" stop-opacity="0.22" />
+                          <stop offset="100%" stop-color="#1C2229" stop-opacity="0.08" />
+                        </linearGradient>
+                      </defs>
+
+                      <!-- アイソメ地盤プレート -->
+                      <polygon points="280,335 515,235 280,135 45,235" fill="url(#svgGradPrimary)" stroke="var(--primary)" stroke-width="1" stroke-opacity="0.3" />
+                      <line x1="162" y1="285" x2="398" y2="185" stroke="var(--primary)" stroke-width="0.6" stroke-dasharray="3 3" stroke-opacity="0.3" />
+
+                      <!-- 左：オフィスビル立体アイソメ -->
+                      <polygon points="88,105 198,58 198,224 88,271" fill="#FFFFFF" stroke="var(--primary)" stroke-width="1.6" />
+                      <polygon points="198,58 298,101 298,267 198,224" fill="url(#svgGradPrimary)" stroke="var(--primary)" stroke-width="1.6" />
+                      <polygon points="88,105 198,58 298,101 188,148" fill="url(#svgGradRoof)" stroke="var(--primary)" stroke-width="1.6" />
+
+                      <!-- ビルフロア断面 -->
+                      <polyline points="88,160 188,203 298,156" fill="none" stroke="var(--primary)" stroke-width="1.1" />
+                      <polyline points="88,215 188,258 298,211" fill="none" stroke="var(--primary)" stroke-width="1.1" />
+                      <line x1="188" y1="148" x2="188" y2="314" stroke="var(--primary)" stroke-width="1.4" />
+                      <polygon points="88,271 188,314 298,267 198,224" fill="none" stroke="var(--primary)" stroke-width="1.6" />
+
+                      <!-- 屋上大型チラー・室外機 -->
+                      <g transform="translate(148, 76)">
+                        <polygon points="0,12 24,2 44,10 20,20" fill="#FFFFFF" stroke="var(--primary)" stroke-width="1.2" />
+                        <polygon points="0,12 20,20 20,34 0,26" fill="url(#svgGradRoof)" stroke="var(--primary)" stroke-width="1.2" />
+                        <polygon points="20,20 44,10 44,24 20,34" fill="#FFFFFF" stroke="var(--primary)" stroke-width="1.2" />
+                      </g>
+
+                      <!-- 気流・ダクトアニメーション -->
+                      <polyline points="168,110 168,168 118,146" fill="none" stroke="url(#svgGradAccent)" stroke-width="2.4" class="anim-flow" />
+                      <polyline points="168,168 168,224 118,202" fill="none" stroke="url(#svgGradAccent)" stroke-width="2.4" class="anim-flow" />
+                      <polyline points="222,135 222,186 272,164" fill="none" stroke="url(#svgGradAccent)" stroke-width="2.4" class="anim-flow" />
+
+                      <!-- 右：プラント機械棟 -->
+                      <polygon points="326,164 408,128 478,158 396,194" fill="url(#svgGradRoof)" stroke="var(--primary)" stroke-width="1.6" />
+                      <polygon points="326,164 396,194 396,278 326,248" fill="#FFFFFF" stroke="var(--primary)" stroke-width="1.6" />
+                      <polygon points="396,194 478,158 478,242 396,278" fill="url(#svgGradPrimary)" stroke="var(--primary)" stroke-width="1.6" />
+
+                      <!-- プラント円筒タンク -->
+                      <ellipse cx="366" cy="212" rx="13" ry="6" fill="url(#svgGradRoof)" stroke="var(--primary)" stroke-width="1.2" />
+                      <path d="M353,212 V246 A13,6 0 0,0 379,246 V212" fill="#FFFFFF" stroke="var(--primary)" stroke-width="1.2" />
+                      <ellipse cx="434" cy="198" rx="14" ry="7" fill="url(#svgGradRoof)" stroke="var(--primary)" stroke-width="1.2" />
+                      <path d="M420,198 V236 A14,7 0 0,0 448,236 V198" fill="#FFFFFF" stroke="var(--primary)" stroke-width="1.2" />
+
+                      <!-- 連結メイン配管ネットワーク -->
+                      <polyline points="353,232 312,250 276,234 276,282 188,300" fill="none" stroke="var(--primary)" stroke-width="2.4" class="anim-flow-slow" />
+                      <circle cx="312" cy="250" r="5" fill="var(--accent)" stroke="#FFFFFF" stroke-width="1.5" />
+                      <circle cx="276" cy="234" r="5" fill="var(--primary)" stroke="#FFFFFF" stroke-width="1.5" />
+                      <circle cx="188" cy="300" r="5" fill="var(--accent)" stroke="#FFFFFF" stroke-width="1.5" />
+
+                      <!-- テクニカルラベル -->
+                      <g font-family="'Noto Sans JP', sans-serif" font-size="10" font-weight="700" fill="var(--primary)">
+                        <text x="48" y="42">HVAC &amp; DUCTING</text>
+                        <line x1="48" y1="48" x2="148" y2="76" stroke="var(--accent)" stroke-width="1" />
+                        <text x="380" y="106">PLANT PIPING</text>
+                        <line x1="416" y1="112" x2="434" y2="190" stroke="var(--accent)" stroke-width="1" />
+                      </g>
+                    </svg>
+                  </div>
+
+                  <!-- コラージュ写真2（左下） -->
+                  <div class="fv-photo-2">
+                    <img
+                      id="fv-img-2"
+                      src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=700&q=80"
+                      alt="制御盤・空調機器の精密施工作業"
+                      onerror="this.src='https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=80';"
+                    />
+                  </div>
+
+                  <!-- 浮遊ステータスカード2 -->
+                  <div class="fv-hud-2">
+                    <p class="hud-kicker" id="hud2-kicker">CRAFT &amp; PRECISION</p>
+                    <p class="hud-label" id="hud2-label">ミリ単位の施工品質</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               03. 数字で見る当社（DATA｜段違いスタガード5指標インフォグラフィック）
+               ================================================================== -->
+          <section id="data" class="section section-base">
+            <span class="bg-watermark" aria-hidden="true">RELIABILITY</span>
+            <div class="container">
+              <div class="sec-head fade-up">
+                <p class="sec-kicker">DATA &amp; FACTS</p>
+                <h2 class="sec-title">数字で見る西友プラント工業</h2>
+              </div>
+
+              <div class="data-stagger-grid fade-up">
+                <!-- 01 継続取引率 96%（ドーナツチャート） -->
+                <div class="data-card">
+                  <p class="data-card-num">01 / TRUST</p>
+                  <h3 class="data-card-title">継続取引率</h3>
+                  <div class="data-chart-box">
+                    <svg width="74" height="74" viewBox="0 0 74 74" aria-hidden="true">
+                      <circle cx="37" cy="37" r="28" fill="none" stroke="var(--bg-tint-2)" stroke-width="8" />
+                      <circle cx="37" cy="37" r="28" fill="none" stroke="var(--accent)" stroke-width="8" stroke-dasharray="168 176" stroke-linecap="round" transform="rotate(-90 37 37)" />
+                    </svg>
+                  </div>
+                  <div class="data-value-row">
+                    <span class="data-value">96</span>
+                    <span class="data-unit">%</span>
+                  </div>
+                  <p class="data-desc">リピート・長期保守契約中心の信頼</p>
+                </div>
+
+                <!-- 02 創業年数 45年（上昇バーチャート） -->
+                <div class="data-card">
+                  <p class="data-card-num">02 / HISTORY</p>
+                  <h3 class="data-card-title">創業年数</h3>
+                  <div class="data-chart-box">
+                    <svg width="96" height="68" viewBox="0 0 96 68" aria-hidden="true">
+                      <rect x="8" y="44" width="14" height="18" fill="var(--bg-tint-2)" />
+                      <rect x="28" y="34" width="14" height="28" fill="var(--bg-tint-2)" />
+                      <rect x="48" y="22" width="14" height="40" fill="var(--primary)" opacity="0.5" />
+                      <rect x="68" y="8" width="16" height="54" fill="var(--accent)" />
+                      <polyline points="12,38 35,28 55,16 76,4" fill="none" stroke="var(--primary)" stroke-width="2" />
+                    </svg>
+                  </div>
+                  <div class="data-value-row">
+                    <span class="data-value">45</span>
+                    <span class="data-unit">年</span>
+                  </div>
+                  <p class="data-desc">半世紀近く培った確かな技術と実績</p>
+                </div>
+
+                <!-- 03 大型施設工事の割合 80%（80%ゲージ＆大型建築ビルアイコンSVG） -->
+                <div class="data-card">
+                  <p class="data-card-num">03 / SCALE</p>
+                  <h3 class="data-card-title">大型施設工事の割合</h3>
+                  <div class="data-chart-box">
+                    <svg width="96" height="64" viewBox="0 0 96 64" aria-hidden="true">
+                      <!-- 80%半円ゲージ -->
+                      <path d="M12 52 A36 36 0 0 1 84 52" fill="none" stroke="var(--bg-tint-2)" stroke-width="8" stroke-linecap="round" />
+                      <path d="M12 52 A36 36 0 0 1 77 31" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" />
+                      <!-- 中央：大型建築ビルアイコン -->
+                      <rect x="35" y="26" width="13" height="26" fill="var(--primary)" />
+                      <rect x="50" y="33" width="11" height="19" fill="var(--accent)" />
+                      <line x1="38" y1="31" x2="41" y2="31" stroke="#FFFFFF" stroke-width="1.5" />
+                      <line x1="43" y1="31" x2="46" y2="31" stroke="#FFFFFF" stroke-width="1.5" />
+                      <line x1="38" y1="36" x2="41" y2="36" stroke="#FFFFFF" stroke-width="1.5" />
+                      <line x1="43" y1="36" x2="46" y2="36" stroke="#FFFFFF" stroke-width="1.5" />
+                      <line x1="38" y1="41" x2="41" y2="41" stroke="#FFFFFF" stroke-width="1.5" />
+                      <line x1="43" y1="41" x2="46" y2="41" stroke="#FFFFFF" stroke-width="1.5" />
+                      <line x1="53" y1="38" x2="58" y2="38" stroke="#FFFFFF" stroke-width="1.5" />
+                      <line x1="53" y1="43" x2="58" y2="43" stroke="#FFFFFF" stroke-width="1.5" />
+                    </svg>
+                  </div>
+                  <div class="data-value-row">
+                    <span class="data-value">80</span>
+                    <span class="data-unit">%</span>
+                  </div>
+                  <p class="data-desc">大型商業施設・オフィス・工場案件が中心</p>
+                </div>
+
+                <!-- 04 関西圏の業務 95%（95%リングゲージ＆エリアピンSVG） -->
+                <div class="data-card">
+                  <p class="data-card-num">04 / KANSAI AREA</p>
+                  <h3 class="data-card-title">関西圏の業務</h3>
+                  <div class="data-chart-box">
+                    <svg width="74" height="74" viewBox="0 0 74 74" aria-hidden="true">
+                      <!-- 95%リングゲージ -->
+                      <circle cx="37" cy="37" r="28" fill="none" stroke="var(--bg-tint-2)" stroke-width="7" />
+                      <circle cx="37" cy="37" r="28" fill="none" stroke="var(--accent)" stroke-width="7" stroke-dasharray="167 176" stroke-linecap="round" transform="rotate(-90 37 37)" />
+                      <!-- 中央：エリアピンアイコン -->
+                      <path d="M37 22c-6.2 0-11 4.7-11 10.7 0 7.7 11 19.3 11 19.3s11-11.6 11-19.3c0-6-4.8-10.7-11-10.7z" fill="var(--primary)" />
+                      <circle cx="37" cy="32.5" r="4" fill="#FFFFFF" />
+                    </svg>
+                  </div>
+                  <div class="data-value-row">
+                    <span class="data-value">95</span>
+                    <span class="data-unit">%</span>
+                  </div>
+                  <p class="data-desc">大阪・兵庫・京都など関西一円の地域密着施工</p>
+                </div>
+
+                <!-- 05 平均残業時間 14.5h/月（業界比較バー） -->
+                <div class="data-card">
+                  <p class="data-card-num">05 / BALANCE</p>
+                  <h3 class="data-card-title">平均残業時間</h3>
+                  <div class="data-chart-box">
+                    <svg width="96" height="56" viewBox="0 0 96 56" aria-hidden="true">
+                      <text x="4" y="14" font-size="8" font-weight="700" fill="var(--text-muted)">業界平均</text>
+                      <rect x="4" y="18" width="84" height="8" rx="2" fill="var(--bg-tint-2)" />
+                      <text x="4" y="38" font-size="8" font-weight="700" fill="var(--accent)">当社実績</text>
+                      <rect x="4" y="42" width="38" height="8" rx="2" fill="var(--accent)" />
+                    </svg>
+                  </div>
+                  <div class="data-value-row">
+                    <span class="data-value">14.5</span>
+                    <span class="data-unit">h/月</span>
+                  </div>
+                  <p class="data-desc">ICT工程管理とチーム分担で働きやすさを実現</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               04. 事業案内（BUSINESS｜ワンストップフロー帯＋非対称レイヤー3事業）
+               ================================================================== -->
+          <section id="business" class="section section-pattern">
+            <span class="bg-watermark" aria-hidden="true">ENGINEERING</span>
+            <div class="container">
+              <div class="sec-head fade-up">
+                <p class="sec-kicker">OUR BUSINESS</p>
+                <h2 class="sec-title">事業案内</h2>
+              </div>
+
+              <!-- 上部：ワンストップ一貫体制フロー帯 -->
+              <div class="flow-banner fade-up" role="group" aria-label="ワンストップ一貫体制フロー">
+                <div class="flow-node">
+                  <div class="flow-node-badge" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="14" />
+                      <path d="M7 9h6M7 13h10M8 21h8M12 18v3" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="flow-node-step">PHASE 01</p>
+                    <p class="flow-node-label">01 設計・提案</p>
+                  </div>
+                </div>
+
+                <div class="flow-sep" aria-hidden="true">→</div>
+
+                <div class="flow-node">
+                  <div class="flow-node-badge" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M4 19h16M6 19V9l6-4 6 4v10" />
+                      <path d="M10 19v-5h4v5" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="flow-node-step">PHASE 02</p>
+                    <p class="flow-node-label">02 施工・据付</p>
+                  </div>
+                </div>
+
+                <div class="flow-sep" aria-hidden="true">→</div>
+
+                <div class="flow-node">
+                  <div class="flow-node-badge" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="8" />
+                      <path d="M9 12l2 2 4-4" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="flow-node-step">PHASE 03</p>
+                    <p class="flow-node-label">03 保守・点検</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 下部：非対称レイヤー3事業 -->
+              <div class="biz-layers">
+                <!-- 01 空調・衛生設備工事 -->
+                <article class="biz-row fade-up">
+                  <div class="biz-photo-box">
+                    <img
+                      id="biz-img-1"
+                      src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1000&q=80"
+                      alt="空調・衛生設備工事の現場施工"
+                      onerror="this.src='https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1000&q=80';"
+                    />
+                    <div class="biz-iso-badge" aria-hidden="true">
+                      <svg viewBox="0 0 48 48" fill="none">
+                        <rect x="6" y="8" width="36" height="20" stroke="var(--primary)" stroke-width="1.8" />
+                        <path d="M14 34c0 4-4 6-4 10M24 34c0 4-4 6-4 10M34 34c0 4-4 6-4 10" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="biz-panel">
+                    <p class="biz-num">01</p>
+                    <h3 class="biz-title">空調・衛生設備工事</h3>
+                    <p class="biz-catch">オフィス・商業施設の快適な空気と水環境をゼロから構築</p>
+                    <div class="biz-tags">
+                      <span class="biz-tag">#全館空調ダクト</span>
+                      <span class="biz-tag">#給排水衛生配管</span>
+                      <span class="biz-tag">#省エネ換気制御</span>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- 02 プラント配管・熱源設備 -->
+                <article class="biz-row is-reverse fade-up">
+                  <div class="biz-photo-box">
+                    <img
+                      id="biz-img-2"
+                      src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1000&q=80"
+                      alt="プラント配管・熱源設備の施工現場"
+                      onerror="this.src='https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=80';"
+                    />
+                    <div class="biz-iso-badge" aria-hidden="true">
+                      <svg viewBox="0 0 48 48" fill="none">
+                        <rect x="6" y="10" width="14" height="28" rx="2" stroke="var(--primary)" stroke-width="1.8" />
+                        <polyline points="20,18 32,18 32,12 42,12" stroke="var(--accent)" stroke-width="2" />
+                        <polyline points="20,28 36,28 36,36 42,36" stroke="var(--primary)" stroke-width="2" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="biz-panel">
+                    <p class="biz-num">02</p>
+                    <h3 class="biz-title">プラント配管・熱源設備</h3>
+                    <p class="biz-catch">生産ラインを止めない高精度な溶接・配管エンジニアリング</p>
+                    <div class="biz-tags">
+                      <span class="biz-tag">#工場プロセス配管</span>
+                      <span class="biz-tag">#熱源チラー据付</span>
+                      <span class="biz-tag">#高圧・特殊配管</span>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- 03 保守点検・リニューアル -->
+                <article class="biz-row fade-up">
+                  <div class="biz-photo-box">
+                    <img
+                      id="biz-img-3"
+                      src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1000&q=80"
+                      alt="保守点検・リニューアルのエンジニア診断"
+                      onerror="this.src='https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1000&q=80';"
+                    />
+                    <div class="biz-iso-badge" aria-hidden="true">
+                      <svg viewBox="0 0 48 48" fill="none">
+                        <circle cx="24" cy="24" r="15" stroke="var(--primary)" stroke-width="1.8" />
+                        <path d="M17 24l5 5 10-10" stroke="var(--accent)" stroke-width="2.2" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="biz-panel">
+                    <p class="biz-num">03</p>
+                    <h3 class="biz-title">保守点検・リニューアル</h3>
+                    <p class="biz-catch">24時間体制の予防保全と資産価値を高める省エネ改修</p>
+                    <div class="biz-tags">
+                      <span class="biz-tag">#24時間緊急対応</span>
+                      <span class="biz-tag">#法定・定期点検</span>
+                      <span class="biz-tag">#ZEB・省エネ改修</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               05. 施工実績（WORKS｜段違いスタガード3列＋詳細一覧ページ強調CTA）
+               ================================================================== -->
+          <section id="works" class="section section-base">
+            <span class="bg-watermark" aria-hidden="true">PROJECTS</span>
+            <div class="container">
+              <div class="sec-head fade-up">
+                <p class="sec-kicker">CONSTRUCTION WORKS</p>
+                <h2 class="sec-title">施工実績</h2>
+              </div>
+
+              <div class="works-stagger-grid fade-up">
+                <!-- 01 オフィスビル -->
+                <article class="work-card">
+                  <div class="work-media">
+                    <img
+                      id="work-img-1"
+                      src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=900&q=80"
+                      alt="オフィスビル全館空調システム改修"
+                      onerror="this.parentElement.classList.add('is-fallback')"
+                    />
+                    <svg class="work-fallback-svg" viewBox="0 0 400 250" fill="none" aria-hidden="true">
+                      <rect width="400" height="250" fill="#EAE6DF" />
+                      <polygon points="110,220 110,55 200,32 200,220" fill="#FFFFFF" stroke="#1C2229" stroke-width="1.8" />
+                      <polygon points="200,32 285,58 285,220 200,220" fill="#D46524" fill-opacity="0.2" stroke="#1C2229" stroke-width="1.8" />
+                    </svg>
+                    <span class="work-cat-badge">オフィスビル</span>
+                  </div>
+                  <div class="work-body">
+                    <p class="work-spec-meta">大阪府大阪市北区 / 延床面積 18,500㎡</p>
+                    <h3 class="work-title">オフィスビル全館空調システム改修</h3>
+                    <div class="work-equip-tags">
+                      <span class="work-equip-tag">高効率熱源機</span>
+                      <span class="work-equip-tag">中央監視制御</span>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- 02 精密部品工場 -->
+                <article class="work-card">
+                  <div class="work-media">
+                    <img
+                      id="work-img-2"
+                      src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=900&q=80"
+                      alt="精密部品工場プラント配管・冷却設備"
+                      onerror="this.parentElement.classList.add('is-fallback')"
+                    />
+                    <svg class="work-fallback-svg" viewBox="0 0 400 250" fill="none" aria-hidden="true">
+                      <rect width="400" height="250" fill="#EAE6DF" />
+                      <rect x="75" y="70" width="85" height="130" fill="#FFFFFF" stroke="#1C2229" stroke-width="1.8" />
+                      <polyline points="160,105 225,105 225,80 315,80" stroke="#D46524" stroke-width="2.5" />
+                      <polyline points="160,145 250,145 250,175 315,175" stroke="#1C2229" stroke-width="2.5" />
+                    </svg>
+                    <span class="work-cat-badge">工場・プラント</span>
+                  </div>
+                  <div class="work-body">
+                    <p class="work-spec-meta">兵庫県尼崎市 / クリーンルーム対応</p>
+                    <h3 class="work-title">精密部品工場プラント配管・冷却設備</h3>
+                    <div class="work-equip-tags">
+                      <span class="work-equip-tag">プロセス配管</span>
+                      <span class="work-equip-tag">冷却塔・チラー</span>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- 03 大型商業施設 -->
+                <article class="work-card">
+                  <div class="work-media">
+                    <img
+                      id="work-img-3"
+                      src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=900&q=80"
+                      alt="大型商業施設熱源設備リニューアル"
+                      onerror="this.parentElement.classList.add('is-fallback')"
+                    />
+                    <svg class="work-fallback-svg" viewBox="0 0 400 250" fill="none" aria-hidden="true">
+                      <rect width="400" height="250" fill="#EAE6DF" />
+                      <rect x="65" y="75" width="270" height="135" fill="#FFFFFF" stroke="#1C2229" stroke-width="1.8" />
+                      <path d="M110 120h180" stroke="#D46524" stroke-width="2.2" stroke-dasharray="6 4" />
+                    </svg>
+                    <span class="work-cat-badge">商業施設</span>
+                  </div>
+                  <div class="work-body">
+                    <p class="work-spec-meta">大阪府堺市 / 営業稼働中リニューアル</p>
+                    <h3 class="work-title">大型商業施設熱源設備リニューアル</h3>
+                    <div class="work-equip-tags">
+                      <span class="work-equip-tag">吸収式冷温水機</span>
+                      <span class="work-equip-tag">衛生給排水</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <!-- 下部：施工実績・詳細一覧ページへの強調CTAバナー -->
+              <div class="works-more-panel fade-up">
+                <div>
+                  <p class="works-more-kicker">ALL CONSTRUCTION WORKS</p>
+                  <h3 class="works-more-title">関西圏の大型施設・工場プラントの施工実績をもっと見る</h3>
+                  <p class="works-more-desc">オフィスビル・商業施設・製造工場など、これまでの豊富な施工実績を一覧でご覧いただけます。</p>
+                </div>
+                <a href="https://seiyu-plant.co.jp/construction_results/" target="_blank" rel="noopener noreferrer" class="btn btn-accent mock-link" data-msg="施工実績・詳細一覧ページへ遷移します。">
+                  <span>施工実績・詳細一覧ページへ</span>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               06. 採用情報（RECRUIT｜制度アイコン4点＋職人＆若手社員コラージュ）
+               ================================================================== -->
+          <section id="recruit" class="recruit-section">
+            <div class="container">
+              <div class="recruit-top-grid fade-up">
+                <div>
+                  <div class="sec-head" style="margin-bottom:24px;">
+                    <p class="sec-kicker">RECRUITMENT</p>
+                    <h2 class="sec-title">採用情報</h2>
+                  </div>
+                  <p class="recruit-lead">
+                    現場の誇りとチームワークで、街のインフラを支える仲間を募集しています。未経験から一生モノの国家資格と技術を身につけられる環境です。
+                  </p>
+
+                  <!-- 制度・働きやすさアイコン4点 -->
+                  <div class="perks-grid">
+                    <div class="perk-card">
+                      <svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                      </svg>
+                      <div>
+                        <p class="perk-title">未経験歓迎・チームOJT</p>
+                        <p class="perk-sub">先輩社員と2名1組で現場同行</p>
+                      </div>
+                    </div>
+
+                    <div class="perk-card">
+                      <svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M12 15l-3.5 2 .9-3.9L6 10.3l4-.3L12 6.3l2 3.7 4 .3-3.4 2.8.9 3.9z" />
+                        <circle cx="12" cy="12" r="10" />
+                      </svg>
+                      <div>
+                        <p class="perk-title">資格取得費用 100%会社負担</p>
+                        <p class="perk-sub">管工事施工管理技士・合格祝金あり</p>
+                      </div>
+                    </div>
+
+                    <div class="perk-card">
+                      <svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="16" rx="2" />
+                        <path d="M8 2v4M16 2v4M3 10h18" />
+                      </svg>
+                      <div>
+                        <p class="perk-title">年間休日120日以上・直行直帰OK</p>
+                        <p class="perk-sub">社用車・iPad貸与で移動効率アップ</p>
+                      </div>
+                    </div>
+
+                    <div class="perk-card">
+                      <svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
+                      <div>
+                        <p class="perk-title">関西圏中心・転勤なし</p>
+                        <p class="perk-sub">大阪・兵庫など地域密着で長期活躍</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 右側：職人＆若手社員の2枚段違いコラージュ -->
+                <div class="recruit-collage">
+                  <div class="rec-photo-a">
+                    <img
+                      id="rec-img-1"
+                      src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=800&q=80"
+                      alt="現場で打ち合わせを行う施工管理スタッフ"
+                      onerror="this.src='https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80';"
+                    />
+                  </div>
+                  <div class="rec-photo-b">
+                    <img
+                      id="rec-img-2"
+                      src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80"
+                      alt="若手社員と先輩技術者のミーティング風景"
+                      onerror="this.src='https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80';"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="recruit-cta-row fade-up">
+                <a href="https://saiyo.seiyu-plant.co.jp/" target="_blank" rel="noopener noreferrer" class="btn btn-accent">
+                  <span>採用特設サイト・募集要項を見る</span>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                <a href="#contact" class="btn btn-ghost-white">
+                  <span>カジュアル面談・現場見学に申し込む</span>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               07. 会社概要・お知らせ（COMPANY & NEWS｜2カラム構成）
+               ================================================================== -->
+          <section id="company" class="section section-base">
+            <div class="container">
+              <div class="company-news-grid">
+                <!-- 左：会社概要 -->
+                <div class="fade-up">
+                  <div class="sec-head">
+                    <p class="sec-kicker">COMPANY PROFILE</p>
+                    <h2 class="sec-title">会社概要</h2>
+                  </div>
+
+                  <table class="company-table">
+                    <tbody>
+                      <tr>
+                        <th scope="row">商号</th>
+                        <td><strong>西友プラント工業株式会社</strong></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">所在地</th>
+                        <td>〒550-0001 大阪府大阪市西区土佐堀1-1-1（※仮表記）</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">設立</th>
+                        <td>1981年（昭和56年）4月</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">代表者</th>
+                        <td>代表取締役 佐藤 健一</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">資本金</th>
+                        <td>5,000万円</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">事業内容</th>
+                        <td>空調・衛生設備工事、プラント配管工事、保守点検・改修</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">建設業許可</th>
+                        <td>国土交通大臣許可（特-3）第00000号 管工事業・機械器具設置工事業</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- 右：お知らせ -->
+                <div id="news" class="fade-up">
+                  <div class="sec-head">
+                    <p class="sec-kicker">NEWS &amp; TOPICS</p>
+                    <h2 class="sec-title">お知らせ</h2>
+                  </div>
+
+                  <div class="news-list">
+                    <a href="#recruit" class="news-row">
+                      <div class="news-meta">
+                        <time datetime="2026-11-20" class="news-date">2026.11.20</time>
+                        <span class="news-cat">採用情報</span>
+                      </div>
+                      <p class="news-title">2027年新卒・経験者採用の現場見学会＆カジュアル面談を開始しました</p>
+                    </a>
+
+                    <a href="#works" class="news-row">
+                      <div class="news-meta">
+                        <time datetime="2026-10-08" class="news-date">2026.10.08</time>
+                        <span class="news-cat">施工実績</span>
+                      </div>
+                      <p class="news-title">関西圏大型物流施設の全館空調・熱源設備リニューアル工事が竣工しました</p>
+                    </a>
+
+                    <a href="#business" class="news-row">
+                      <div class="news-meta">
+                        <time datetime="2026-08-25" class="news-date">2026.08.25</time>
+                        <span class="news-cat">お知らせ</span>
+                      </div>
+                      <p class="news-title">現場DX推進に伴い、全施工管理スタッフへ最新タブレット端末を導入しました</p>
+                    </a>
+                  </div>
+
+                  <a href="#news-archive" class="news-more-link mock-link" data-msg="お知らせ一覧ページへ遷移します。">
+                    <span>お知らせ一覧を見る</span>
+                    <span>→</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               08. お問い合わせ・フッター（CONTACT & FOOTER）
+               ================================================================== -->
+          <section id="contact" class="contact-cta-section">
+            <div class="container">
+              <div class="contact-card fade-up">
+                <div>
+                  <div class="sec-head">
+                    <p class="sec-kicker">CONTACT US</p>
+                    <h2 class="sec-title">お問い合わせ</h2>
+                  </div>
+                  <p class="contact-sub">設備工事のご相談・お見積り依頼・採用に関するお問い合わせはこちら</p>
+                </div>
+
+                <div class="contact-actions">
+                  <div class="contact-tel-block">
+                    <a href="tel:06-0000-0000" class="contact-tel">06-0000-0000</a>
+                    <span class="contact-hours">受付時間：平日 8:30〜17:30</span>
+                  </div>
+
+                  <a href="#contact-form" class="btn btn-primary mock-link" data-msg="Webお問い合わせフォームへ遷移します。">
+                    <span>Webお問い合わせフォーム</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- フッター -->
+        <footer class="site-footer">
+          <div class="container">
+            <div class="footer-top">
+              <div>
+                <a href="#top" class="footer-brand">
+                  <svg class="brand-emblem" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <rect x="3" y="3" width="30" height="30" stroke="currentColor" stroke-width="2" />
+                    <path d="M10 27V10H20L26 16V27" stroke="currentColor" stroke-width="2" />
+                    <path d="M10 18H26" stroke="currentColor" stroke-width="2" />
+                  </svg>
+                  <span class="brand-name">西友プラント工業株式会社</span>
+                </a>
+                <p class="footer-addr">〒550-0001 大阪府大阪市西区土佐堀1-1-1（※仮表記） / TEL：06-0000-0000</p>
+              </div>
+
+              <nav class="footer-nav" aria-label="フッターナビゲーション">
+                <a href="#data">数字で見る</a>
+                <a href="#business">事業案内</a>
+                <a href="#works">施工実績</a>
+                <a href="#recruit">採用情報</a>
+                <a href="#company">会社概要</a>
+                <a href="#contact">お問い合わせ</a>
+              </nav>
+            </div>
+
+            <div class="footer-bottom">
+              <a href="#privacy" class="mock-link" data-msg="プライバシーポリシーを表示します。">プライバシーポリシー</a>
+              <span>©2026 Seiyu Plant Kogyo Co., Ltd. All Rights Reserved.</span>
+            </div>
+          </div>
+        </footer>
+
+      </div><!-- /#mockup-frame -->
+    </div><!-- /#mockup-outer -->
+  </div><!-- /.stage -->
+
+  <!-- トースト通知 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var htmlEl = document.documentElement;
+      var bodyEl = document.body;
+      var outerEl = document.getElementById('mockup-outer');
+      var frameEl = document.getElementById('mockup-frame');
+      var zoomStatusText = document.getElementById('zoom-status-text');
+      var spMenuBtn = document.getElementById('sp-menu-btn');
+      var spMenuLabel = document.getElementById('sp-menu-label');
+      var spDrawer = document.getElementById('sp-drawer');
+      var toast = document.getElementById('toast');
+      var toastTimer = null;
+
+      var currentView = 'pc';
+      var currentZoom = 'fit';
+      var ARTBOARD_W = 1280;
+
+      /* 3テーマ連動データ（SVGグラデーション・写真・ステータスラベル） */
+      var THEME_DATA = {
+        craft: {
+          primary: '#1C2229',
+          accent: '#D46524',
+          accentSub: '#E59242',
+          badge: '現場の誇りと確かな技術で、街のインフラを支える。',
+          hud1Kicker: 'FIELD PRIDE',
+          hud1Label: '現場主義の徹底',
+          hud2Kicker: 'CRAFT & PRECISION',
+          hud2Label: 'ミリ単位の施工品質',
+          fvImg1: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=80',
+          fvImg2: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=700&q=80',
+          bizImg1: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1000&q=80',
+          bizImg2: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1000&q=80',
+          bizImg3: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1000&q=80',
+          workImg1: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=900&q=80',
+          workImg2: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=900&q=80',
+          workImg3: 'https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=900&q=80',
+          recImg1: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=800&q=80',
+          recImg2: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80'
+        },
+        blue: {
+          primary: '#17324A',
+          accent: '#2A76B5',
+          accentSub: '#3B9AE1',
+          badge: '精密な設計とクリーン空調技術で、快適環境を創造する。',
+          hud1Kicker: 'AIR FLOW CONTROL',
+          hud1Label: '最適気流・熱源制御',
+          hud2Kicker: '24H MONITORING',
+          hud2Label: '365日スマート保全',
+          fvImg1: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80',
+          fvImg2: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=700&q=80',
+          bizImg1: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80',
+          bizImg2: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=80',
+          bizImg3: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80',
+          workImg1: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80',
+          workImg2: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80',
+          workImg3: 'https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=900&q=80',
+          recImg1: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80',
+          recImg2: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80'
+        },
+        gold: {
+          primary: '#183249',
+          accent: '#B58952',
+          accentSub: '#D4B282',
+          badge: '建築空間の品格と資産価値を高める設備エンジニアリング。',
+          hud1Kicker: 'ARCHITECTURAL CARE',
+          hud1Label: '空間価値の長期維持',
+          hud2Kicker: 'ONE-STOP PARTNER',
+          hud2Label: '設計から保守まで一貫',
+          fvImg1: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80',
+          fvImg2: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80',
+          bizImg1: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80',
+          bizImg2: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1000&q=80',
+          bizImg3: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80',
+          workImg1: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80',
+          workImg2: 'https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=900&q=80',
+          workImg3: 'https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=900&q=80',
+          recImg1: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80',
+          recImg2: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=800&q=80'
+        }
+      };
+
+      function applyTheme(themeKey) {
+        var cfg = THEME_DATA[themeKey] || THEME_DATA.craft;
+        htmlEl.setAttribute('data-theme', themeKey);
+
+        /* SVG <linearGradient> の動的更新 */
+        var gradPrimary = document.getElementById('svgGradPrimary');
+        if (gradPrimary) {
+          var pStops = gradPrimary.querySelectorAll('stop');
+          if (pStops[0]) pStops[0].setAttribute('stop-color', cfg.primary);
+          if (pStops[1]) pStops[1].setAttribute('stop-color', cfg.primary);
+        }
+
+        var gradAccent = document.getElementById('svgGradAccent');
+        if (gradAccent) {
+          var aStops = gradAccent.querySelectorAll('stop');
+          if (aStops[0]) aStops[0].setAttribute('stop-color', cfg.accent);
+          if (aStops[1]) aStops[1].setAttribute('stop-color', cfg.accentSub);
+        }
+
+        var gradRoof = document.getElementById('svgGradRoof');
+        if (gradRoof) {
+          var rStops = gradRoof.querySelectorAll('stop');
+          if (rStops[0]) rStops[0].setAttribute('stop-color', cfg.accent);
+          if (rStops[1]) rStops[1].setAttribute('stop-color', cfg.primary);
+        }
+
+        /* テキスト＆写真の切替 */
+        var textMap = {
+          'fv-badge-text': cfg.badge,
+          'hud1-kicker': cfg.hud1Kicker,
+          'hud1-label': cfg.hud1Label,
+          'hud2-kicker': cfg.hud2Kicker,
+          'hud2-label': cfg.hud2Label
+        };
+        Object.keys(textMap).forEach(function (id) {
+          var node = document.getElementById(id);
+          if (node) node.textContent = textMap[id];
+        });
+
+        var imgMap = {
+          'fv-img-1': cfg.fvImg1,
+          'fv-img-2': cfg.fvImg2,
+          'biz-img-1': cfg.bizImg1,
+          'biz-img-2': cfg.bizImg2,
+          'biz-img-3': cfg.bizImg3,
+          'work-img-1': cfg.workImg1,
+          'work-img-2': cfg.workImg2,
+          'work-img-3': cfg.workImg3,
+          'rec-img-1': cfg.recImg1,
+          'rec-img-2': cfg.recImg2
+        };
+        Object.keys(imgMap).forEach(function (id) {
+          var img = document.getElementById(id);
+          if (img) {
+            if (img.parentElement) img.parentElement.classList.remove('is-fallback');
+            img.src = imgMap[id];
+          }
+        });
+      }
+
+      /* テーマ切替ボタン */
+      var themeBtns = document.querySelectorAll('[data-theme-select]');
+      themeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-theme-select');
+          applyTheme(key);
+          themeBtns.forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+        });
+      });
+
+      /* 全体俯瞰モードのスケール計算 */
+      function syncOverviewLayout() {
+        if (!outerEl || !frameEl) return;
+        if (currentView !== 'overview') {
+          frameEl.style.transform = '';
+          outerEl.style.width = '';
+          outerEl.style.height = '';
+          return;
+        }
+
+        var scale = 0.6;
+        if (currentZoom === 'fit') {
+          var avail = Math.max(320, window.innerWidth - 64);
+          scale = Math.min(0.76, Math.max(0.32, avail / ARTBOARD_W));
+        } else {
+          scale = parseFloat(currentZoom) || 0.6;
+        }
+
+        frameEl.style.transform = 'scale(' + scale.toFixed(4) + ')';
+        var realH = frameEl.scrollHeight;
+        outerEl.style.width = Math.ceil(ARTBOARD_W * scale) + 'px';
+        outerEl.style.height = Math.ceil(realH * scale) + 'px';
+
+        if (zoomStatusText) {
+          zoomStatusText.textContent = '現在 ' + Math.round(scale * 100) + '%';
+        }
+      }
+
+      /* 表示モード切替（通常PC / 全体俯瞰 / SP 375px） */
+      var viewBtns = document.querySelectorAll('[data-view-select]');
+      function setView(view) {
+        currentView = view;
+        bodyEl.classList.remove('view-pc', 'view-overview', 'view-sp');
+        bodyEl.classList.add('view-' + view);
+
+        viewBtns.forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-view-select') === view);
+        });
+
+        setSpDrawer(false);
+        requestAnimationFrame(syncOverviewLayout);
+      }
+
+      viewBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setView(btn.getAttribute('data-view-select'));
+        });
+      });
+
+      /* ズーム倍率切替 */
+      var zoomBtns = document.querySelectorAll('[data-zoom-select]');
+      zoomBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentZoom = btn.getAttribute('data-zoom-select');
+          zoomBtns.forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          syncOverviewLayout();
+        });
+      });
+
+      /* SPドロワー開閉 */
+      function setSpDrawer(open) {
+        if (!spDrawer || !spMenuBtn) return;
+        spDrawer.classList.toggle('is-open', open);
+        if (spMenuLabel) spMenuLabel.textContent = open ? 'CLOSE' : 'MENU';
+        spMenuBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      if (spMenuBtn) {
+        spMenuBtn.addEventListener('click', function () {
+          setSpDrawer(!spDrawer.classList.contains('is-open'));
+        });
+      }
+
+      document.querySelectorAll('.sp-drawer-link, .sp-drawer-close').forEach(function (el) {
+        el.addEventListener('click', function () {
+          setSpDrawer(false);
+        });
+      });
+
+      /* 仮リンク通知トースト */
+      document.querySelectorAll('.mock-link').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (!toast) return;
+          toast.textContent = el.getAttribute('data-msg') || '遷移先ページを表示します。';
+          toast.classList.add('is-show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toast.classList.remove('is-show');
+          }, 2600);
+        });
+      });
+
+      /* スクロールフェードアニメーション */
+      var fadeItems = document.querySelectorAll('.fade-up');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        fadeItems.forEach(function (el) {
+          io.observe(el);
+        });
+      } else {
+        fadeItems.forEach(function (el) {
+          el.classList.add('is-in');
+        });
+      }
+
+      /* PDF出力・印刷前の状態最適化（PC幅・全要素表示化） */
+      function prepareForPdfPrint() {
+        if (currentView !== 'pc') {
+          setView('pc');
+        }
+        fadeItems.forEach(function (el) {
+          el.classList.add('is-in');
+        });
+      }
+
+      var printPdfBtn = document.getElementById('btn-print-pdf');
+      if (printPdfBtn) {
+        printPdfBtn.addEventListener('click', function () {
+          prepareForPdfPrint();
+          setTimeout(function () {
+            window.print();
+          }, 120);
+        });
+      }
+
+      window.addEventListener('beforeprint', prepareForPdfPrint);
+
+      /* 初期テーマ適用＆リサイズ同期 */
+      applyTheme('craft');
+      window.addEventListener('resize', syncOverviewLayout);
+      window.addEventListener('load', syncOverviewLayout);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncOverviewLayout);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>採用情報 | 西友プラント工業株式会社（採用TOP提案プロトタイプ）</title>
+  <!-- Google Fonts: Noto Sans JP & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0f2c59',
+              dark: '#091d3d',
+              soft: '#1b3e75',
+            },
+            air: {
+              DEFAULT: '#1d63b8',
+              light: '#e8f2fc',
+              pale: '#f5f8fc',
+            },
+            warm: {
+              DEFAULT: '#ea7c1d',
+              dark: '#cf6710',
+              light: '#fff4e8',
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans JP"', '"Inter"', 'sans-serif'],
+            en: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .recruit-hero-bg {
+      background-color: #f7fafd;
+      background-image:
+        radial-gradient(circle at 84% 18%, rgba(29, 99, 184, 0.08) 0%, transparent 48%),
+        radial-gradient(circle at 10% 88%, rgba(234, 124, 29, 0.05) 0%, transparent 42%);
+    }
+
+    .hero-sun-accent {
+      background-image: linear-gradient(transparent 68%, rgba(234, 124, 29, 0.24) 68%);
+      padding: 0 4px 3px;
+    }
+
+    .static-card {
+      box-shadow: 0 2px 14px -4px rgba(15, 44, 89, 0.06), 0 1px 3px rgba(15, 44, 89, 0.03);
+    }
+
+    .interactive-card {
+      box-shadow: 0 4px 16px -6px rgba(15, 44, 89, 0.10);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .interactive-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 30px -12px rgba(15, 44, 89, 0.18);
+    }
+
+    .navy-mesh-bg {
+      background-color: #0f2c59;
+      background-image:
+        radial-gradient(circle at 92% 14%, rgba(56, 189, 248, 0.22) 0%, transparent 46%),
+        radial-gradient(circle at 8% 92%, rgba(29, 99, 184, 0.35) 0%, transparent 52%);
+    }
+
+    @keyframes heroPhotoFade {
+      0% { opacity: 0; transform: scale(1.03); }
+      10% { opacity: 0.20; }
+      30% { opacity: 0.20; }
+      40% { opacity: 0; transform: scale(1.07); }
+      100% { opacity: 0; transform: scale(1.07); }
+    }
+
+    .hero-bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      animation: heroPhotoFade 15s infinite ease-in-out;
+      pointer-events: none;
+    }
+    .hero-bg-photo--1 { animation-delay: 0s; }
+    .hero-bg-photo--2 { animation-delay: 5s; }
+    .hero-bg-photo--3 { animation-delay: 10s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-bg-photo { animation: none; opacity: 0.14; }
+      .hero-bg-photo--2, .hero-bg-photo--3 { display: none; }
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body id="top" class="bg-white text-slate-800 font-sans antialiased selection:bg-air/20 selection:text-navy">
+
+  <!-- ヘッダー -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-xl bg-navy flex items-center justify-center text-white shadow-sm group-hover:bg-air transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9h10a3 3 0 1 0-3-3" />
+              <path d="M3 14h15a3 3 0 1 1-3 3" />
+              <path d="M3 19h7" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-sm sm:text-base font-bold tracking-tight text-navy leading-tight">西友プラント工業</span>
+              <span class="px-2 py-0.5 rounded-full bg-air-light text-air font-en text-xs font-bold tracking-wider">RECRUIT</span>
+            </div>
+            <div class="hidden sm:block text-xs text-slate-500">関西の街の快適をつくる設備施工管理</div>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600" aria-label="メインナビゲーション">
+          <a href="#" onclick="showDemoToast('コーポレートTOPへ戻ります（プロトタイプ）'); return false;" class="hover:text-navy transition-colors py-1.5">コーポレートTOP</a>
+          <a href="#" onclick="showDemoToast('「施工実績ページ」へ遷移します（プロトタイプ）'); return false;" class="hover:text-navy transition-colors py-1.5">施工実績</a>
+          <a href="#section-jobs" onclick="smoothScrollToSection('section-jobs'); return false;" class="hover:text-navy transition-colors py-1.5">募集要項</a>
+          <button
+            type="button"
+            onclick="openEntryModal('entry')"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-warm hover:bg-warm-dark text-white text-sm font-bold transition-colors shadow-sm ring-2 ring-warm/20"
+          >
+            <span>応募する</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+        </nav>
+
+        <button id="mobile-menu-btn" type="button" aria-label="メニューを開く" class="lg:hidden p-2.5 rounded-xl text-navy hover:bg-slate-100 focus:outline-none">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1 shadow-md">
+      <a href="#" onclick="showDemoToast('コーポレートTOPへ戻ります（プロトタイプ）'); toggleMobileMenu(); return false;" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-air-pale">コーポレートTOP</a>
+      <a href="#" onclick="showDemoToast('施工実績ページへ遷移します（プロトタイプ）'); toggleMobileMenu(); return false;" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-air-pale">施工実績</a>
+      <a href="#section-jobs" onclick="smoothScrollToSection('section-jobs'); toggleMobileMenu(); return false;" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-air-pale">募集要項</a>
+      <button type="button" onclick="openEntryModal('entry'); toggleMobileMenu();" class="w-full mt-2 px-4 py-3 rounded-xl text-sm font-bold text-center text-white bg-warm hover:bg-warm-dark">
+        応募・エントリーする
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ファーストビュー（FV） -->
+    <section class="relative recruit-hero-bg border-b border-slate-200/80 overflow-hidden">
+      <div class="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+        <img src="https://placehold.co/1600x900/dbeafe/0f2c59?text=STAFF+PHOTO+01" alt="" class="hero-bg-photo hero-bg-photo--1" />
+        <img src="https://placehold.co/1600x900/e0f2fe/0f2c59?text=TEAM+PHOTO+02" alt="" class="hero-bg-photo hero-bg-photo--2" />
+        <img src="https://placehold.co/1600x900/e8f2fc/0f2c59?text=SITE+PHOTO+03" alt="" class="hero-bg-photo hero-bg-photo--3" />
+        <div class="absolute inset-0 bg-gradient-to-b from-white/80 via-white/70 to-[#f7fafd]/88"></div>
+      </div>
+
+      <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+        <div class="max-w-2xl mx-auto text-center space-y-6">
+          <div>
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-navy shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-air"></span>
+              若手・未経験歓迎
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-navy leading-[1.85] tracking-tight">
+            関西の街の“快適”をつくる、<br />
+            <span class="hero-sun-accent">現場の指揮者</span>になろう。
+          </h1>
+
+          <!-- FV内で主要3数字をすぐ確認できるようコンパクトに配置 -->
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-lg mx-auto pt-1">
+            <div class="rounded-2xl bg-white/95 border border-slate-200/90 px-3 py-2.5 shadow-sm">
+              <div class="font-en text-lg sm:text-xl font-extrabold text-navy tabular-nums">5年</div>
+              <div class="text-[11px] text-slate-500">独り立ち目安</div>
+            </div>
+            <div class="rounded-2xl bg-white/95 border border-slate-200/90 px-3 py-2.5 shadow-sm">
+              <div class="font-en text-lg sm:text-xl font-extrabold text-air tabular-nums">80%</div>
+              <div class="text-[11px] text-slate-500">未経験スタート</div>
+            </div>
+            <div class="rounded-2xl bg-white/95 border border-slate-200/90 px-3 py-2.5 shadow-sm">
+              <div class="text-lg sm:text-xl font-extrabold text-navy">関西中心</div>
+              <div class="text-[11px] text-slate-500">転勤原則なし</div>
+            </div>
+          </div>
+
+          <!-- 簡単な会社紹介 -->
+          <div class="rounded-2xl bg-white/90 border border-slate-200/80 px-4 py-3 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-xl mx-auto">
+            <strong class="text-navy">西友プラント工業</strong>は、商業施設・病院・学校・工場などの空調・給排水設備を手がける関西の設備会社です。
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 pt-1">
+            <a
+              href="#section-jobs"
+              onclick="smoothScrollToSection('section-jobs'); return false;"
+              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-warm hover:bg-warm-dark text-white text-sm font-extrabold shadow-md ring-2 ring-warm/20 transition-colors"
+            >
+              <span>応募・募集要項を見る</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14" />
+                <path d="m19 12-7 7-7-7" />
+              </svg>
+            </a>
+            <a
+              href="#section-numbers"
+              onclick="smoothScrollToSection('section-numbers'); return false;"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-air-light/60 border border-air/30 text-navy text-sm font-bold shadow-sm transition-colors"
+            >
+              <span>安心の環境・数字を見る</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 追従型アンカーナビゲーション -->
+    <nav id="page-anchor-nav" aria-label="採用ページ内ナビゲーション" class="sticky top-16 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div id="anchor-nav-scroll" class="flex items-center md:grid md:grid-cols-8 overflow-x-auto no-scrollbar divide-x divide-slate-100">
+          <a href="#section-numbers" data-target="section-numbers" onclick="smoothScrollToSection('section-numbers'); return false;" class="anchor-nav-link shrink-0 px-4 md:px-2 py-3.5 text-center text-xs sm:text-sm font-bold text-slate-600 hover:text-air border-b-2 border-transparent transition-colors whitespace-nowrap">数字で知る</a>
+          <a href="#section-work" data-target="section-work" onclick="smoothScrollToSection('section-work'); return false;" class="anchor-nav-link shrink-0 px-4 md:px-2 py-3.5 text-center text-xs sm:text-sm font-bold text-slate-600 hover:text-air border-b-2 border-transparent transition-colors whitespace-nowrap">仕事・キャリア</a>
+          <a href="#section-schedule" data-target="section-schedule" onclick="smoothScrollToSection('section-schedule'); return false;" class="anchor-nav-link shrink-0 px-4 md:px-2 py-3.5 text-center text-xs sm:text-sm font-bold text-slate-600 hover:text-air border-b-2 border-transparent transition-colors whitespace-nowrap">1日の流れ</a>
+          <a href="#section-details" data-target="section-details" onclick="smoothScrollToSection('section-details'); return false;" class="anchor-nav-link shrink-0 px-4 md:px-2 py-3.5 text-center text-xs sm:text-sm font-bold text-slate-600 hover:text-air border-b-2 border-transparent transition-colors whitespace-nowrap">制度・働く環境</a>
+          <a href="#section-fit" data-target="section-fit" onclick="smoothScrollToSection('section-fit'); return false;" class="anchor-nav-link shrink-0 px-4 md:px-2 py-3.5 text-center text-xs sm:text-sm font-bold text-slate-600 hover:text-air border-b-2 border-transparent transition-colors whitespace-nowrap">求める人物像</a>
+          <a href="#section-people" data-target="section-people" onclick="smoothScrollToSection('section-people'); return false;" class="anchor-nav-link shrink-0 px-4 md:px-2 py-3.5 text-center text-xs sm:text-sm font-bold text-slate-600 hover:text-air border-b-2 border-transparent transition-colors whitespace-nowrap">人・現場</a>
+          <a href="#section-faq" data-target="section-faq" onclick="smoothScrollToSection('section-faq'); return false;" class="anchor-nav-link shrink-0 px-4 md:px-2 py-3.5 text-center text-xs sm:text-sm font-bold text-slate-600 hover:text-air border-b-2 border-transparent transition-colors whitespace-nowrap">よくある質問</a>
+          <a href="#section-jobs" data-target="section-jobs" onclick="smoothScrollToSection('section-jobs'); return false;" class="anchor-nav-link shrink-0 px-4 md:px-2 py-3.5 text-center text-xs sm:text-sm font-bold text-slate-600 hover:text-air border-b-2 border-transparent transition-colors whitespace-nowrap">募集要項</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- セクション1：数字で知る西友プラント -->
+    <section id="section-numbers" class="bg-white py-14 md:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-2 mb-8">
+          <div>
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="w-2 h-2 rounded-full bg-air"></span>
+              <span class="font-en text-xs font-bold tracking-[0.18em] text-air uppercase">NUMBERS</span>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-navy tracking-tight">数字で知る西友プラント</h2>
+          </div>
+          <span class="text-xs font-semibold text-slate-500">※提案プロトタイプ用の参考数値イメージ</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-4 static-card rounded-3xl bg-white border-2 border-navy/15 p-6 flex flex-col items-center justify-between text-center">
+            <div class="text-sm font-extrabold text-navy">主な対応エリア</div>
+            <svg viewBox="0 0 180 96" class="w-40 h-20 my-2" aria-hidden="true">
+              <rect x="28" y="34" width="32" height="50" rx="3" fill="#e8f2fc" stroke="#0f2c59" stroke-width="2" />
+              <rect x="68" y="18" width="40" height="66" rx="3" fill="#1d63b8" stroke="#0f2c59" stroke-width="2" />
+              <rect x="116" y="42" width="30" height="42" rx="3" fill="#e8f2fc" stroke="#0f2c59" stroke-width="2" />
+              <line x1="14" y1="84" x2="166" y2="84" stroke="#0f2c59" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+            <div>
+              <div class="font-en text-4xl font-extrabold text-navy tabular-nums">
+                関西<span class="text-base font-bold text-air ml-1">中心</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">大阪・兵庫・京都・奈良ほか（転勤原則なし）</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 static-card rounded-3xl bg-white border-2 border-navy/15 p-6 flex flex-col items-center justify-between text-center">
+            <div class="text-sm font-extrabold text-navy">育成ステップ目安</div>
+            <svg viewBox="0 0 180 96" class="w-40 h-20 my-2" aria-hidden="true">
+              <rect x="24" y="62" width="18" height="22" rx="2" fill="#e8f2fc" stroke="#0f2c59" stroke-width="1.8" />
+              <rect x="52" y="50" width="18" height="34" rx="2" fill="#e8f2fc" stroke="#0f2c59" stroke-width="1.8" />
+              <rect x="80" y="36" width="18" height="48" rx="2" fill="#9bc0e8" stroke="#0f2c59" stroke-width="1.8" />
+              <rect x="108" y="22" width="20" height="62" rx="2" fill="#1d63b8" stroke="#0f2c59" stroke-width="1.8" />
+              <path d="M28 52 L60 38 L92 26 L124 12" fill="none" stroke="#ea7c1d" stroke-width="2.5" stroke-linecap="round" />
+              <polyline points="115,12 124,12 124,21" fill="none" stroke="#ea7c1d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div>
+              <div class="font-en text-4xl font-extrabold text-air tabular-nums">
+                5<span class="text-lg font-bold text-navy ml-1">年で独り立ち</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">先輩同行OJT＋資格取得支援で段階育成</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col gap-5">
+            <div class="static-card rounded-3xl bg-white border-2 border-navy/15 p-5 flex items-center justify-between gap-4 flex-1">
+              <div>
+                <div class="text-xs font-extrabold text-navy">未経験からの挑戦</div>
+                <div class="font-en text-3xl font-extrabold text-navy tabular-nums mt-1">
+                  80<span class="text-base font-bold text-air ml-0.5">%</span>
+                </div>
+                <div class="text-[11px] text-slate-500 mt-0.5">異業種・未経験スタート比率</div>
+              </div>
+              <svg viewBox="0 0 64 64" class="w-14 h-14 shrink-0" aria-hidden="true">
+                <circle cx="32" cy="20" r="10" fill="#e8f2fc" stroke="#0f2c59" stroke-width="2" />
+                <path d="M14 54 C16 40, 23 36, 32 36 C41 36, 48 40, 50 54 Z" fill="#1d63b8" stroke="#0f2c59" stroke-width="1.8" />
+              </svg>
+            </div>
+
+            <div class="static-card rounded-3xl bg-white border-2 border-navy/15 p-5 flex items-center justify-between gap-4 flex-1">
+              <div>
+                <div class="text-xs font-extrabold text-navy">資格取得サポート</div>
+                <div class="font-en text-3xl font-extrabold text-navy tabular-nums mt-1">2級→1級</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">管工事施工管理技士を目指せる</div>
+              </div>
+              <svg viewBox="0 0 64 64" class="w-14 h-14 shrink-0" aria-hidden="true">
+                <rect x="12" y="14" width="40" height="36" rx="5" fill="#f5f8fc" stroke="#0f2c59" stroke-width="2" />
+                <path d="M22 33 L29 40 L43 25" fill="none" stroke="#1d63b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 static-card rounded-3xl bg-white border-2 border-navy/15 p-6">
+            <h3 class="text-sm font-extrabold text-navy text-center mb-4">年代別メンバー構成比</h3>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+              <svg viewBox="0 0 180 180" class="w-40 h-40 shrink-0" role="img" aria-label="年代別構成比 円グラフ">
+                <path d="M 90 90 L 90 12 A 78 78 0 0 1 114.1 164.1 Z" fill="#0f2c59" stroke="#ffffff" stroke-width="2" />
+                <path d="M 90 90 L 114.1 164.1 A 78 78 0 0 1 15.8 65.9 Z" fill="#1d63b8" stroke="#ffffff" stroke-width="2" />
+                <path d="M 90 90 L 15.8 65.9 A 78 78 0 0 1 90 12 Z" fill="#9bc0e8" stroke="#ffffff" stroke-width="2" />
+                <text x="128" y="76" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">20代</text>
+                <text x="128" y="92" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">45%</text>
+                <text x="56" y="124" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">30代</text>
+                <text x="56" y="140" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">35%</text>
+              </svg>
+              <div class="space-y-2.5 text-xs">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3.5 h-3.5 rounded-sm bg-navy inline-block"></span>
+                  <span class="font-bold text-slate-700">20代：45%</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3.5 h-3.5 rounded-sm bg-air inline-block"></span>
+                  <span class="font-bold text-slate-700">30代：35%</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3.5 h-3.5 rounded-sm bg-[#9bc0e8] inline-block"></span>
+                  <span class="font-bold text-slate-700">40代以上：20%</span>
+                </div>
+                <p class="text-[11px] text-slate-500 pt-1">若手〜ベテランまで相談しやすい距離感</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col gap-5">
+            <div class="static-card rounded-3xl bg-white border-2 border-navy/15 p-5 flex-1 flex flex-col justify-center">
+              <div class="text-xs font-extrabold text-navy text-center mb-3">新卒入社と中途入社の割合</div>
+              <div class="grid grid-cols-2 gap-4 items-center text-center">
+                <div class="rounded-2xl bg-air-pale p-3">
+                  <div class="text-xs font-bold text-slate-500">新卒</div>
+                  <div class="font-en text-2xl font-extrabold text-navy tabular-nums mt-0.5">25<span class="text-sm">%</span></div>
+                </div>
+                <div class="rounded-2xl bg-air-light/70 p-3">
+                  <div class="text-xs font-bold text-slate-500">中途・異業種</div>
+                  <div class="font-en text-2xl font-extrabold text-air tabular-nums mt-0.5">75<span class="text-sm">%</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="static-card rounded-3xl bg-white border-2 border-navy/15 p-5 flex-1 flex flex-col justify-center">
+              <div class="text-xs font-extrabold text-navy text-center mb-3">現場・社内コミュニケーション</div>
+              <div class="grid grid-cols-2 gap-4 items-center text-center">
+                <div class="rounded-2xl bg-air-pale p-3">
+                  <div class="text-xs font-bold text-slate-500">同行OJT期間</div>
+                  <div class="font-en text-2xl font-extrabold text-navy tabular-nums mt-0.5">3〜6<span class="text-sm">ヶ月</span></div>
+                </div>
+                <div class="rounded-2xl bg-air-light/70 p-3">
+                  <div class="text-xs font-bold text-slate-500">相談しやすさ</div>
+                  <div class="text-base font-extrabold text-air mt-1">少人数・密連携</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- セクション2：仕事とキャリア -->
+    <section id="section-work" class="bg-air-pale border-t border-slate-200/80 py-14 md:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="w-2 h-2 rounded-full bg-air"></span>
+              <span class="font-en text-xs font-bold tracking-[0.18em] text-air uppercase">WORK &amp; CAREER</span>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-navy tracking-tight">仕事とキャリア</h2>
+          </div>
+
+          <div role="tablist" aria-label="仕事とキャリアの表示切替" class="inline-flex rounded-2xl bg-white p-1 border border-slate-200 shadow-sm self-start">
+            <button id="tab-btn-role" type="button" role="tab" aria-selected="true" onclick="switchWorkTab('role')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy text-white shadow-sm transition-all">
+              1. 施工管理の仕事とは
+            </button>
+            <button id="tab-btn-career" type="button" role="tab" aria-selected="false" onclick="switchWorkTab('career')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy transition-all">
+              2. 入社後の成長ステップ
+            </button>
+          </div>
+        </div>
+
+        <div id="tab-panel-role" role="tabpanel" class="static-card rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-8 space-y-6">
+          <div class="rounded-2xl bg-air-pale/60 border border-slate-200/70 p-4">
+            <div class="text-xs font-extrabold text-navy mb-2">現場をつなぐ「施工管理」</div>
+            <svg viewBox="0 0 880 112" class="w-full h-auto block" role="img" aria-label="発注者・ゼネコンと施工管理、協力会社・職人の連携図解">
+              <line x1="230" y1="56" x2="350" y2="56" stroke="#1d63b8" stroke-width="2" stroke-dasharray="5 4" />
+              <polygon points="350,51 360,56 350,61" fill="#1d63b8" />
+              <line x1="520" y1="56" x2="640" y2="56" stroke="#1d63b8" stroke-width="2" stroke-dasharray="5 4" />
+              <polygon points="640,51 650,56 640,61" fill="#1d63b8" />
+              <text x="295" y="43" text-anchor="middle" fill="#0f2c59" font-size="11" font-weight="700">仕様・日程調整</text>
+              <text x="580" y="43" text-anchor="middle" fill="#0f2c59" font-size="11" font-weight="700">段取り・安全指示</text>
+
+              <rect x="20" y="14" width="210" height="84" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+              <text x="125" y="52" text-anchor="middle" fill="#0f2c59" font-size="14" font-weight="800">ゼネコン・発注者</text>
+              <text x="125" y="73" text-anchor="middle" fill="#64748b" font-size="11">商業・医療・学校・工場</text>
+
+              <rect x="360" y="8" width="160" height="96" rx="14" fill="#0f2c59" />
+              <text x="440" y="49" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">西友プラント</text>
+              <text x="440" y="70" text-anchor="middle" fill="#93c5fd" font-size="12" font-weight="700">施工管理（司令塔）</text>
+              <text x="440" y="88" text-anchor="middle" fill="#e2e8f0" font-size="10.5">工程・安全・品質・原価</text>
+
+              <rect x="650" y="14" width="210" height="84" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+              <text x="755" y="52" text-anchor="middle" fill="#0f2c59" font-size="14" font-weight="800">協力会社・職人</text>
+              <text x="755" y="73" text-anchor="middle" fill="#64748b" font-size="11">空調・給排水・ダクト</text>
+            </svg>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="rounded-2xl bg-air-pale/70 p-5 border border-slate-200/70">
+              <div class="font-en text-xs font-extrabold text-air mb-1">01 / SCHEDULE</div>
+              <h3 class="text-base font-extrabold text-navy mb-1.5">工程管理</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">工期に合わせた作業・資材の段取り。</p>
+            </div>
+            <div class="rounded-2xl bg-air-pale/70 p-5 border border-slate-200/70">
+              <div class="font-en text-xs font-extrabold text-air mb-1">02 / SAFETY</div>
+              <h3 class="text-base font-extrabold text-navy mb-1.5">安全管理</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">朝礼・KY活動・装備確認で事故防止。</p>
+            </div>
+            <div class="rounded-2xl bg-air-pale/70 p-5 border border-slate-200/70">
+              <div class="font-en text-xs font-extrabold text-air mb-1">03 / QUALITY</div>
+              <h3 class="text-base font-extrabold text-navy mb-1.5">品質管理</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">図面どおりの施工・試運転チェック。</p>
+            </div>
+            <div class="rounded-2xl bg-air-pale/70 p-5 border border-slate-200/70">
+              <div class="font-en text-xs font-extrabold text-air mb-1">04 / COST</div>
+              <h3 class="text-base font-extrabold text-navy mb-1.5">原価管理</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">部材手配や予算の進捗確認。</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-panel-career" role="tabpanel" class="hidden static-card rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="rounded-2xl bg-air-pale/70 p-5 border border-slate-200/70">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-navy text-white font-en text-xs font-bold mb-2">1年目 / STEP 01</span>
+              <h3 class="text-base font-extrabold text-navy mb-1">基礎・現場同行</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">先輩同行で図面・用語・安全の基礎を習得。</p>
+            </div>
+            <div class="rounded-2xl bg-air-pale/70 p-5 border border-slate-200/70">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-air text-white font-en text-xs font-bold mb-2">2〜3年目 / STEP 02</span>
+              <h3 class="text-base font-extrabold text-navy mb-1">アシスタント・2級挑戦</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">写真や工程表を補助しつつ2級資格へ。</p>
+            </div>
+            <div class="rounded-2xl bg-air-pale/70 p-5 border border-slate-200/70">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-air text-white font-en text-xs font-bold mb-2">4〜5年目 / STEP 03</span>
+              <h3 class="text-base font-extrabold text-navy mb-1">現場担当・独り立ち</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">中規模や改修現場を主体的に進行。</p>
+            </div>
+            <div class="rounded-2xl bg-air-pale/70 p-5 border border-slate-200/70">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-warm text-white font-en text-xs font-bold mb-2">6年目〜 / STEP 04</span>
+              <h3 class="text-base font-extrabold text-navy mb-1">1級資格・リーダー</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">大型現場の統括や後輩育成へステップ。</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-air-light/60 border border-slate-200/70 px-4 py-3 text-xs sm:text-sm font-bold text-navy">
+            資格取得支援：受験費用・講習のサポートや資格手当制度を用意。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- セクション2.5：先輩社員の1日の流れ -->
+    <section id="section-schedule" class="bg-white border-t border-slate-200/80 py-14 md:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="w-2 h-2 rounded-full bg-air"></span>
+            <span class="font-en text-xs font-bold tracking-[0.18em] text-air uppercase">DAILY FLOW</span>
+          </div>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-navy tracking-tight">先輩社員の1日の流れ</h2>
+        </div>
+
+        <div class="relative">
+          <div class="hidden lg:block absolute top-6 left-8 right-8 h-0.5 bg-slate-200" aria-hidden="true"></div>
+          <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-4 relative z-10">
+            <li class="flex lg:flex-col items-start gap-4 lg:gap-3">
+              <div class="w-12 h-12 rounded-full bg-navy text-white font-en text-xs font-extrabold flex items-center justify-center shrink-0 ring-4 ring-white shadow-sm">08:30</div>
+              <div class="pt-1 lg:pt-0">
+                <div class="text-sm font-extrabold text-navy">出社・朝礼</div>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">その日の予定や安全確認を共有。</p>
+              </div>
+            </li>
+            <li class="flex lg:flex-col items-start gap-4 lg:gap-3">
+              <div class="w-12 h-12 rounded-full bg-air text-white font-en text-xs font-extrabold flex items-center justify-center shrink-0 ring-4 ring-white shadow-sm">09:30</div>
+              <div class="pt-1 lg:pt-0">
+                <div class="text-sm font-extrabold text-navy">現場巡回・打合せ</div>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">職人さんや関係者との進捗・安全確認。</p>
+              </div>
+            </li>
+            <li class="flex lg:flex-col items-start gap-4 lg:gap-3">
+              <div class="w-12 h-12 rounded-full bg-air text-white font-en text-xs font-extrabold flex items-center justify-center shrink-0 ring-4 ring-white shadow-sm">12:00</div>
+              <div class="pt-1 lg:pt-0">
+                <div class="text-sm font-extrabold text-navy">昼休憩</div>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">現場近くでしっかりリフレッシュ。</p>
+              </div>
+            </li>
+            <li class="flex lg:flex-col items-start gap-4 lg:gap-3">
+              <div class="w-12 h-12 rounded-full bg-air text-white font-en text-xs font-extrabold flex items-center justify-center shrink-0 ring-4 ring-white shadow-sm">13:00</div>
+              <div class="pt-1 lg:pt-0">
+                <div class="text-sm font-extrabold text-navy">写真記録・段取り</div>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">施工写真の整理や翌日の資材・工程調整。</p>
+              </div>
+            </li>
+            <li class="flex lg:flex-col items-start gap-4 lg:gap-3">
+              <div class="w-12 h-12 rounded-full bg-navy text-white font-en text-xs font-extrabold flex items-center justify-center shrink-0 ring-4 ring-white shadow-sm">17:30</div>
+              <div class="pt-1 lg:pt-0">
+                <div class="text-sm font-extrabold text-navy">日報作成・帰社</div>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">進捗を記録して業務終了（無理のない進行）。</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- セクション3：制度・働く環境 -->
+    <section id="section-details" class="bg-air-pale border-t border-slate-200/80 py-14 md:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="w-2 h-2 rounded-full bg-air"></span>
+            <span class="font-en text-xs font-bold tracking-[0.18em] text-air uppercase">SYSTEM &amp; ENVIRONMENT</span>
+          </div>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-navy tracking-tight">制度・働く環境</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-2">
+          <div class="divide-y divide-slate-200/90 border-b border-slate-200/90">
+            <div class="py-5 flex items-start gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-white border border-slate-200 text-air flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="4" width="16" height="16" rx="3" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-base font-extrabold text-navy">資格取得支援</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">管工事施工管理技士の取得と資格手当を支援。</p>
+              </div>
+            </div>
+
+            <div class="py-5 flex items-start gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-white border border-slate-200 text-air flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="M16 3v4" />
+                  <path d="M8 3v4" />
+                  <path d="M3 10h18" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-base font-extrabold text-navy">働き方・繁忙期</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">平日中心の進行。工期前後は調整あり・代休相談可。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200/90 border-b border-slate-200/90">
+            <div class="py-5 flex items-start gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-white border border-slate-200 text-air flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 15a8 8 0 0 1 16 0Z" />
+                  <path d="M2 19h20" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-base font-extrabold text-navy">現場の持ち物・服装</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">ヘルメット・安全靴・作業着・確認端末を携行。</p>
+              </div>
+            </div>
+
+            <div class="py-5 flex items-start gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-white border border-slate-200 text-air flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21s-6-5.35-6-10a6 6 0 1 1 12 0c0 4.65-6 10-6 10Z" />
+                  <circle cx="12" cy="11" r="2" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-base font-extrabold text-navy">手当・関西定着</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">諸手当・昇給賞与あり。関西中心で転勤原則なし。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- セクション4：求める人物像・活きる経験（カード形式） -->
+    <section id="section-fit" class="bg-white border-t border-slate-200/80 py-14 md:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="w-2 h-2 rounded-full bg-air"></span>
+            <span class="font-en text-xs font-bold tracking-[0.18em] text-air uppercase">WHO WE ARE LOOKING FOR</span>
+          </div>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-navy tracking-tight">求める人物像・活きる経験</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="static-card rounded-3xl bg-white border border-slate-200/80 p-5">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="font-en text-sm font-extrabold text-air">01</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-air-light text-air text-[11px] font-bold">対話力</span>
+            </div>
+            <h3 class="text-base font-extrabold text-navy mb-1.5">接客・販売の気配り</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">挨拶と聞く力が信頼づくりに直結。</p>
+          </div>
+
+          <div class="static-card rounded-3xl bg-white border border-slate-200/80 p-5">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="font-en text-sm font-extrabold text-air">02</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-air-light text-air text-[11px] font-bold">調整力</span>
+            </div>
+            <h3 class="text-base font-extrabold text-navy mb-1.5">段取り・まとめ役</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">シフト調整やチームまとめの経験。</p>
+          </div>
+
+          <div class="static-card rounded-3xl bg-white border border-slate-200/80 p-5">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="font-en text-sm font-extrabold text-air">03</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-air-light text-air text-[11px] font-bold">行動力</span>
+            </div>
+            <h3 class="text-base font-extrabold text-navy mb-1.5">外回り・フットワーク</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">現場を動いて確認するスピード感。</p>
+          </div>
+
+          <div class="static-card rounded-3xl bg-white border border-slate-200/80 p-5">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="font-en text-sm font-extrabold text-air">04</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-air-light text-air text-[11px] font-bold">基礎力</span>
+            </div>
+            <h3 class="text-base font-extrabold text-navy mb-1.5">基本のPC・スマホ操作</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">写真撮影やチャット・表入力ができればOK。</p>
+          </div>
+        </div>
+
+        <div class="static-card rounded-3xl bg-air-pale/75 border border-slate-200/80 p-6">
+          <div class="text-xs font-extrabold text-navy mb-3">こんな方と一緒に働きたいと考えています</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <div class="rounded-2xl bg-white border border-slate-200/80 px-4 py-3.5 flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-air shrink-0"></span>
+              <span class="text-sm font-bold text-navy">素直に相談・報連相ができる方</span>
+            </div>
+            <div class="rounded-2xl bg-white border border-slate-200/80 px-4 py-3.5 flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-air shrink-0"></span>
+              <span class="text-sm font-bold text-navy">国家資格で手に職をつけたい方</span>
+            </div>
+            <div class="rounded-2xl bg-white border border-slate-200/80 px-4 py-3.5 flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-warm shrink-0"></span>
+              <span class="text-sm font-bold text-navy">関西で長くキャリアを築きたい方</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- セクション5：人・現場を知る（会社紹介＋社長メッセージ＋メンバー紹介） -->
+    <section id="section-people" class="bg-air-pale border-y border-slate-200/80 py-14 md:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="w-2 h-2 rounded-full bg-air"></span>
+            <span class="font-en text-xs font-bold tracking-[0.18em] text-air uppercase">PEOPLE &amp; PROJECTS</span>
+          </div>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-navy tracking-tight">人・現場を知る</h2>
+        </div>
+
+        <!-- 社長メッセージ -->
+        <div class="static-card rounded-3xl bg-white border border-slate-200/80 p-6 mb-6 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+          <div class="w-20 h-20 rounded-2xl bg-air-light flex items-center justify-center shrink-0 border border-slate-200" aria-hidden="true">
+            <svg viewBox="0 0 80 80" class="w-16 h-16">
+              <circle cx="40" cy="28" r="13" fill="#ffffff" stroke="#0f2c59" stroke-width="2" />
+              <path d="M27 25 C27 16, 53 16, 53 25 Z" fill="#0f2c59" />
+              <path d="M20 70 C22 52, 30 47, 40 47 C50 47, 58 52, 60 70 Z" fill="#1d63b8" stroke="#0f2c59" stroke-width="2" />
+            </svg>
+          </div>
+          <div class="space-y-1.5">
+            <span class="font-en text-xs font-bold text-air">PRESIDENT MESSAGE</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-navy">5年・10年先を一緒に描こう。</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              少人数ならではの近い距離で、未経験からプロ・幹部候補までしっかり育てます。関西の街と暮らしを支えるやりがいを一緒に味わいませんか。
+            </p>
+            <div class="text-xs font-bold text-navy pt-0.5">代表取締役メッセージ</div>
+          </div>
+        </div>
+
+        <!-- 社員紹介カード（画像イメージ準拠：イラスト＋役割/やりがい/ギャップ等＋インタビュー導線） -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+          <!-- メンバー1：T.K -->
+          <article class="static-card rounded-3xl bg-white border border-slate-200/80 overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative bg-air-light/70 pt-6 pb-3 px-4 flex flex-col items-center border-b border-slate-100">
+                <div class="w-full flex items-center justify-between gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-white text-navy text-[11px] font-bold shadow-sm">2023年入社</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-navy text-white text-[11px] font-bold">未経験入社</span>
+                </div>
+                <svg viewBox="0 0 180 140" class="w-40 h-32" role="img" aria-label="T.K メンバーイラスト">
+                  <circle cx="90" cy="48" r="22" fill="#fde6d8" stroke="#0f2c59" stroke-width="2" />
+                  <path d="M68 44 C68 25, 112 25, 112 44 Z" fill="#0f2c59" />
+                  <circle cx="82" cy="50" r="2.5" fill="#0f2c59" />
+                  <circle cx="98" cy="50" r="2.5" fill="#0f2c59" />
+                  <path d="M83 59 Q90 65 97 59" fill="none" stroke="#0f2c59" stroke-width="2" stroke-linecap="round" />
+                  <path d="M54 134 C57 96, 71 84, 90 84 C109 84, 123 96, 126 134 Z" fill="#0f2c59" />
+                  <rect x="108" y="96" width="24" height="32" rx="3" fill="#ffffff" stroke="#0f2c59" stroke-width="2" transform="rotate(-10 120 112)" />
+                </svg>
+              </div>
+
+              <div class="p-5 space-y-3">
+                <div class="flex items-baseline justify-between gap-2">
+                  <div class="text-base font-extrabold text-navy">
+                    T.K <span class="text-xs font-semibold text-slate-500 ml-1">（20代）</span>
+                  </div>
+                  <span class="text-xs font-bold text-air">設備施工管理</span>
+                </div>
+
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-md bg-air-pale border border-slate-200/80 text-[11px] font-bold text-slate-700">
+                    前職：飲食・接客
+                  </span>
+                </div>
+
+                <dl class="space-y-2 pt-2 border-t border-slate-100 text-xs">
+                  <div>
+                    <dt class="font-bold text-air">今の役割</dt>
+                    <dd class="text-slate-700 mt-0.5">商業施設の空調改修・先輩サポート</dd>
+                  </div>
+                  <div>
+                    <dt class="font-bold text-air">やりがい</dt>
+                    <dd class="text-slate-700 mt-0.5">関わったお店に家族と行けたとき</dd>
+                  </div>
+                  <div>
+                    <dt class="font-bold text-air">入社前ギャップ</dt>
+                    <dd class="text-slate-700 mt-0.5">想像よりずっと穏やかで質問しやすい</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+            <div class="px-5 py-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
+              <button type="button" onclick="showDemoToast('T.Kさんのインタビュー記事（公開後にリンク有効化）')" class="font-bold text-air hover:text-navy">
+                インタビューを見る →
+              </button>
+              <span class="text-[11px] text-slate-400">記事公開後にリンク有効化</span>
+            </div>
+          </article>
+
+          <!-- メンバー2：M.S -->
+          <article class="static-card rounded-3xl bg-white border border-slate-200/80 overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative bg-air-light/70 pt-6 pb-3 px-4 flex flex-col items-center border-b border-slate-100">
+                <div class="w-full flex items-center justify-between gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-white text-navy text-[11px] font-bold shadow-sm">2020年入社</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-navy text-white text-[11px] font-bold">2級資格取得</span>
+                </div>
+                <svg viewBox="0 0 180 140" class="w-40 h-32" role="img" aria-label="M.S メンバーイラスト">
+                  <circle cx="90" cy="48" r="22" fill="#fde6d8" stroke="#0f2c59" stroke-width="2" />
+                  <path d="M68 44 C68 25, 112 25, 112 44 Z" fill="#0f2c59" />
+                  <rect x="74" y="44" width="13" height="10" rx="2" fill="#ffffff" stroke="#0f2c59" stroke-width="1.6" />
+                  <rect x="93" y="44" width="13" height="10" rx="2" fill="#ffffff" stroke="#0f2c59" stroke-width="1.6" />
+                  <line x1="87" y1="49" x2="93" y2="49" stroke="#0f2c59" stroke-width="1.6" />
+                  <path d="M83 60 Q90 65 97 60" fill="none" stroke="#0f2c59" stroke-width="2" stroke-linecap="round" />
+                  <path d="M54 134 C57 96, 71 84, 90 84 C109 84, 123 96, 126 134 Z" fill="#1d63b8" stroke="#0f2c59" stroke-width="1.8" />
+                  <polygon points="82,84 98,84 90,104" fill="#ffffff" />
+                </svg>
+              </div>
+
+              <div class="p-5 space-y-3">
+                <div class="flex items-baseline justify-between gap-2">
+                  <div class="text-base font-extrabold text-navy">
+                    M.S <span class="text-xs font-semibold text-slate-500 ml-1">（30代）</span>
+                  </div>
+                  <span class="text-xs font-bold text-air">設備施工管理</span>
+                </div>
+
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-md bg-air-pale border border-slate-200/80 text-[11px] font-bold text-slate-700">
+                    前職：ルート営業
+                  </span>
+                </div>
+
+                <dl class="space-y-2 pt-2 border-t border-slate-100 text-xs">
+                  <div>
+                    <dt class="font-bold text-air">今の役割</dt>
+                    <dd class="text-slate-700 mt-0.5">大学・病院の空調工事を一貫担当</dd>
+                  </div>
+                  <div>
+                    <dt class="font-bold text-air">やりがい</dt>
+                    <dd class="text-slate-700 mt-0.5">資格取得後、職人さんに頼られた瞬間</dd>
+                  </div>
+                  <div>
+                    <dt class="font-bold text-air">休日の過ごし方</dt>
+                    <dd class="text-slate-700 mt-0.5">転勤なしなので家族とキャンプ三昧</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+            <div class="px-5 py-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
+              <button type="button" onclick="showDemoToast('M.Sさんのインタビュー記事（公開後にリンク有効化）')" class="font-bold text-air hover:text-navy">
+                インタビューを見る →
+              </button>
+              <span class="text-[11px] text-slate-400">記事公開後にリンク有効化</span>
+            </div>
+          </article>
+
+          <!-- メンバー3：Y.N -->
+          <article class="static-card rounded-3xl bg-white border border-slate-200/80 overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative bg-air-light/70 pt-6 pb-3 px-4 flex flex-col items-center border-b border-slate-100">
+                <div class="w-full flex items-center justify-between gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-white text-navy text-[11px] font-bold shadow-sm">2015年入社</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-navy text-white text-[11px] font-bold">1級資格・育成担当</span>
+                </div>
+                <svg viewBox="0 0 180 140" class="w-40 h-32" role="img" aria-label="Y.N メンバーイラスト">
+                  <circle cx="90" cy="48" r="22" fill="#fde6d8" stroke="#0f2c59" stroke-width="2" />
+                  <path d="M68 44 C68 25, 112 25, 112 44 Z" fill="#0f2c59" />
+                  <circle cx="82" cy="50" r="2.5" fill="#0f2c59" />
+                  <circle cx="98" cy="50" r="2.5" fill="#0f2c59" />
+                  <path d="M83 59 Q90 65 97 59" fill="none" stroke="#0f2c59" stroke-width="2" stroke-linecap="round" />
+                  <path d="M54 134 C57 96, 71 84, 90 84 C109 84, 123 96, 126 134 Z" fill="#0f2c59" />
+                  <path d="M106 116 C106 104, 134 104, 134 116 Z" fill="#e2e8f0" stroke="#0f2c59" stroke-width="1.8" />
+                  <rect x="102" y="116" width="36" height="4" rx="2" fill="#0f2c59" />
+                </svg>
+              </div>
+
+              <div class="p-5 space-y-3">
+                <div class="flex items-baseline justify-between gap-2">
+                  <div class="text-base font-extrabold text-navy">
+                    Y.N <span class="text-xs font-semibold text-slate-500 ml-1">（40代）</span>
+                  </div>
+                  <span class="text-xs font-bold text-air">施工管理リーダー</span>
+                </div>
+
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-md bg-air-pale border border-slate-200/80 text-[11px] font-bold text-slate-700">
+                    1級管工事施工管理技士
+                  </span>
+                </div>
+
+                <dl class="space-y-2 pt-2 border-t border-slate-100 text-xs">
+                  <div>
+                    <dt class="font-bold text-air">今の役割</dt>
+                    <dd class="text-slate-700 mt-0.5">ホテル・工場の統括と若手OJT育成</dd>
+                  </div>
+                  <div>
+                    <dt class="font-bold text-air">やりがい</dt>
+                    <dd class="text-slate-700 mt-0.5">未経験の後輩が現場を任される成長</dd>
+                  </div>
+                  <div>
+                    <dt class="font-bold text-air">若手へひとこと</dt>
+                    <dd class="text-slate-700 mt-0.5">放置しません。何度でも聞いてOK！</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+            <div class="px-5 py-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
+              <button type="button" onclick="showDemoToast('Y.Nさんのインタビュー記事（公開後にリンク有効化）')" class="font-bold text-air hover:text-navy">
+                インタビューを見る →
+              </button>
+              <span class="text-[11px] text-slate-400">記事公開後にリンク有効化</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- 施工実績への導線 -->
+        <button
+          type="button"
+          onclick="showDemoToast('「施工実績ページ」へ遷移します（プロトタイプ）')"
+          class="w-full interactive-card rounded-3xl bg-white border-2 border-air/25 hover:border-air p-5 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        >
+          <div>
+            <span class="font-en text-xs font-bold text-air">OUR WORKS</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-navy mt-0.5">関西の対応現場を見る →</h3>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-air-pale text-xs font-bold text-navy">商業施設</span>
+            <span class="px-2.5 py-1 rounded-lg bg-air-pale text-xs font-bold text-navy">医療・福祉</span>
+            <span class="px-2.5 py-1 rounded-lg bg-air-pale text-xs font-bold text-navy">教育・工場</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- セクション6：よくある質問（Q&A） -->
+    <section id="section-faq" class="bg-white py-14 md:py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-8">
+          <div class="inline-flex items-center gap-2 mb-1.5">
+            <span class="w-2 h-2 rounded-full bg-air"></span>
+            <span class="font-en text-xs font-bold tracking-[0.18em] text-air uppercase">Q &amp; A</span>
+          </div>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-navy tracking-tight">未経験からのよくある質問</h2>
+        </div>
+
+        <div id="faq-list" class="space-y-3">
+          <div class="faq-item rounded-2xl border border-slate-200/90 bg-white overflow-hidden static-card">
+            <button type="button" onclick="toggleFaqItem(0)" aria-expanded="false" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-air-pale/60 transition-colors">
+              <span class="flex items-center gap-3 text-sm sm:text-base font-bold text-navy">
+                <span class="w-7 h-7 rounded-lg bg-air text-white font-en text-xs font-extrabold flex items-center justify-center shrink-0">Q</span>
+                <span>文系・建設知識ゼロでも本当に大丈夫ですか？</span>
+              </span>
+              <svg class="faq-chevron w-5 h-5 text-air shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <div class="faq-answer hidden px-5 pb-4 pt-1 text-sm text-slate-600 border-t border-slate-100 bg-air-pale/30">
+              <p class="pt-2 pl-10">はい、大丈夫です。先輩同行のOJTで図面の見方や現場の流れ、専門用語まで基礎から順を追って学べます。</p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl border border-slate-200/90 bg-white overflow-hidden static-card">
+            <button type="button" onclick="toggleFaqItem(1)" aria-expanded="false" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-air-pale/60 transition-colors">
+              <span class="flex items-center gap-3 text-sm sm:text-base font-bold text-navy">
+                <span class="w-7 h-7 rounded-lg bg-air text-white font-en text-xs font-extrabold flex items-center justify-center shrink-0">Q</span>
+                <span>現場の職人さんは怖くないですか？</span>
+              </span>
+              <svg class="faq-chevron w-5 h-5 text-air shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <div class="faq-answer hidden px-5 pb-4 pt-1 text-sm text-slate-600 border-t border-slate-100 bg-air-pale/30">
+              <p class="pt-2 pl-10">日頃から連携している協力会社が多く、挨拶や段取りを丁寧に重ねることで気さくに話せる関係がつくれます。</p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl border border-slate-200/90 bg-white overflow-hidden static-card">
+            <button type="button" onclick="toggleFaqItem(2)" aria-expanded="false" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-air-pale/60 transition-colors">
+              <span class="flex items-center gap-3 text-sm sm:text-base font-bold text-navy">
+                <span class="w-7 h-7 rounded-lg bg-air text-white font-en text-xs font-extrabold flex items-center justify-center shrink-0">Q</span>
+                <span>重い荷物を運ぶ体力仕事ですか？</span>
+              </span>
+              <svg class="faq-chevron w-5 h-5 text-air shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <div class="faq-answer hidden px-5 pb-4 pt-1 text-sm text-slate-600 border-t border-slate-100 bg-air-pale/30">
+              <p class="pt-2 pl-10">施工管理は現場の進捗・安全・品質・原価を管理する仕事のため、重い資材をずっと運ぶような業務が中心ではありません。</p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl border border-slate-200/90 bg-white overflow-hidden static-card">
+            <button type="button" onclick="toggleFaqItem(3)" aria-expanded="false" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-air-pale/60 transition-colors">
+              <span class="flex items-center gap-3 text-sm sm:text-base font-bold text-navy">
+                <span class="w-7 h-7 rounded-lg bg-air text-white font-en text-xs font-extrabold flex items-center justify-center shrink-0">Q</span>
+                <span>少人数だと放置されませんか？</span>
+              </span>
+              <svg class="faq-chevron w-5 h-5 text-air shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <div class="faq-answer hidden px-5 pb-4 pt-1 text-sm text-slate-600 border-t border-slate-100 bg-air-pale/30">
+              <p class="pt-2 pl-10">むしろ距離が近い分、分からないことをすぐ質問しやすく、先輩やリーダーが状況を見ながら段階的にお任せします。</p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl border border-slate-200/90 bg-white overflow-hidden static-card">
+            <button type="button" onclick="toggleFaqItem(4)" aria-expanded="false" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-air-pale/60 transition-colors">
+              <span class="flex items-center gap-3 text-sm sm:text-base font-bold text-navy">
+                <span class="w-7 h-7 rounded-lg bg-air text-white font-en text-xs font-extrabold flex items-center justify-center shrink-0">Q</span>
+                <span>転居を伴う転勤はありますか？</span>
+              </span>
+              <svg class="faq-chevron w-5 h-5 text-air shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <div class="faq-answer hidden px-5 pb-4 pt-1 text-sm text-slate-600 border-t border-slate-100 bg-air-pale/30">
+              <p class="pt-2 pl-10">原則ありません。関西圏の現場が中心のため、ご自宅から通いやすく地元で長く働けます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- セクション7：募集職種・募集要項＆最終CTA -->
+    <section id="section-jobs" class="bg-air-pale border-t border-slate-200/80 py-14 md:py-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-8">
+          <div class="inline-flex items-center gap-2 mb-1.5">
+            <span class="w-2 h-2 rounded-full bg-air"></span>
+            <span class="font-en text-xs font-bold tracking-[0.18em] text-air uppercase">REQUIREMENTS</span>
+          </div>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-navy tracking-tight">募集職種・募集要項</h2>
+        </div>
+
+        <!-- 4つの要点サマリーカード -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-6">
+          <div class="static-card rounded-2xl bg-white border border-slate-200/80 px-4 py-3.5 text-center">
+            <div class="text-[11px] font-bold text-slate-500">募集職種</div>
+            <div class="text-sm sm:text-base font-extrabold text-navy mt-1">施工管理（正社員）</div>
+          </div>
+          <div class="static-card rounded-2xl bg-white border border-slate-200/80 px-4 py-3.5 text-center">
+            <div class="text-[11px] font-bold text-slate-500">月給（諸手当含）</div>
+            <div class="font-en text-sm sm:text-base font-extrabold text-air tabular-nums mt-1">21万〜31万円</div>
+          </div>
+          <div class="static-card rounded-2xl bg-white border border-slate-200/80 px-4 py-3.5 text-center">
+            <div class="text-[11px] font-bold text-slate-500">勤務エリア</div>
+            <div class="text-sm sm:text-base font-extrabold text-navy mt-1">大阪中心・関西一円</div>
+          </div>
+          <div class="static-card rounded-2xl bg-white border border-slate-200/80 px-4 py-3.5 text-center">
+            <div class="text-[11px] font-bold text-slate-500">応募条件</div>
+            <div class="text-sm sm:text-base font-extrabold text-navy mt-1">学歴・経験不問</div>
+          </div>
+        </div>
+
+        <!-- 募集要項テーブルカード -->
+        <div class="static-card rounded-3xl bg-white border border-slate-200/80 overflow-hidden mb-6">
+          <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-navy">設備施工管理（空調・給排水衛生設備）</h3>
+            <span class="px-3 py-1 rounded-full bg-air-light text-air text-xs font-bold shrink-0">積極採用中</span>
+          </div>
+          <dl class="divide-y divide-slate-100 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-12 px-6 py-4 gap-2">
+              <dt class="sm:col-span-3 font-bold text-navy">仕事内容</dt>
+              <dd class="sm:col-span-9 text-slate-700">商業施設・学校・病院・工場などの空調・衛生設備の施工管理（打合せ／工程・安全・品質・原価管理）</dd>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 px-6 py-4 gap-2 bg-air-pale/40">
+              <dt class="sm:col-span-3 font-bold text-navy">応募資格</dt>
+              <dd class="sm:col-span-9 text-slate-700">学歴・経験不問（管工事施工管理技士1級・2級をお持ちの方は優遇）</dd>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 px-6 py-4 gap-2">
+              <dt class="sm:col-span-3 font-bold text-navy">雇用形態</dt>
+              <dd class="sm:col-span-9 text-slate-700">正社員</dd>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 px-6 py-4 gap-2 bg-air-pale/40">
+              <dt class="sm:col-span-3 font-bold text-navy">給与・賞与</dt>
+              <dd class="sm:col-span-9 text-slate-700">月給21万〜31万円（各種手当含）／ 昇給年1回・賞与年2回（業績による）</dd>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 px-6 py-4 gap-2">
+              <dt class="sm:col-span-3 font-bold text-navy">勤務地</dt>
+              <dd class="sm:col-span-9 text-slate-700">大阪市を中心に関西一円</dd>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 px-6 py-4 gap-2 bg-air-pale/40">
+              <dt class="sm:col-span-3 font-bold text-navy">勤務時間</dt>
+              <dd class="sm:col-span-9 text-slate-700">9:00〜17:30（担当現場により変動あり）</dd>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 px-6 py-4 gap-2">
+              <dt class="sm:col-span-3 font-bold text-navy">休日・休暇</dt>
+              <dd class="sm:col-span-9 text-slate-700">日・祝・第2/第4土曜／夏期・年末年始・慶弔・有給休暇</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- 応募〜内定の流れカード -->
+        <div class="static-card rounded-3xl bg-white border border-slate-200/80 p-6 mb-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-sm sm:text-base font-extrabold text-navy">応募〜内定の流れ</h3>
+            <span class="text-xs font-semibold text-slate-500">事前相談のみもOK</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <div class="rounded-2xl bg-air-pale/70 border border-slate-200/70 p-4 flex items-start gap-3">
+              <span class="px-2.5 py-1 rounded-lg bg-navy text-white font-en text-xs font-extrabold shrink-0">01</span>
+              <div>
+                <div class="text-sm font-extrabold text-navy">Web応募（1分）</div>
+                <p class="text-xs text-slate-600 mt-0.5">フォームから簡単エントリー</p>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-air-pale/70 border border-slate-200/70 p-4 flex items-start gap-3">
+              <span class="px-2.5 py-1 rounded-lg bg-air text-white font-en text-xs font-extrabold shrink-0">02</span>
+              <div>
+                <div class="text-sm font-extrabold text-navy">面接（1〜2回）</div>
+                <p class="text-xs text-slate-600 mt-0.5">疑問点もざっくばらんに相談</p>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-air-pale/70 border border-slate-200/70 p-4 flex items-start gap-3">
+              <span class="px-2.5 py-1 rounded-lg bg-navy text-white font-en text-xs font-extrabold shrink-0">03</span>
+              <div>
+                <div class="text-sm font-extrabold text-navy">内定・ご入社</div>
+                <p class="text-xs text-slate-600 mt-0.5">入社日は柔軟に調整</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-3xl navy-mesh-bg text-white p-7 sm:p-10 shadow-lg text-center">
+          <h3 class="text-xl sm:text-2xl font-extrabold mb-2">まずは話を聞いてみるだけでも歓迎です</h3>
+          <p class="text-sm text-slate-200 mb-6">未経験からの不安や現場の雰囲気など、お気軽にご質問ください。</p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <button type="button" onclick="openEntryModal('entry')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-9 py-4 rounded-xl bg-warm hover:bg-warm-dark text-white text-sm font-extrabold shadow-md ring-2 ring-white/30 transition-colors">
+              <span>応募する（エントリー）</span>
+            </button>
+            <button type="button" onclick="openEntryModal('casual')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white text-sm font-bold transition-colors">
+              <span>まずは気軽に質問・相談</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- フッター -->
+  <footer class="bg-navy-dark text-slate-300 py-9 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div>
+        <div class="text-white font-bold text-sm tracking-tight">西友プラント工業株式会社</div>
+        <div class="text-xs text-slate-400 mt-1">空調設備・給排水衛生設備 設計・施工</div>
+      </div>
+      <div class="text-xs text-slate-400">&copy; SEIYU PLANT CO., LTD. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <!-- モーダル -->
+  <div id="entry-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-dark/65 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-navy text-white px-6 py-5 flex items-center justify-between">
+        <div>
+          <div id="modal-badge" class="font-en text-xs font-bold tracking-widest text-sky-300">ENTRY FORM</div>
+          <h3 id="modal-title" class="text-base font-bold mt-0.5">施工管理へのエントリー</h3>
+        </div>
+        <button type="button" onclick="closeEntryModal()" aria-label="閉じる" class="p-1.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10">✕</button>
+      </div>
+      <form onsubmit="submitDemoEntry(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1.5">お名前 *</label>
+          <input type="text" required placeholder="例：大阪 太郎" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1.5">メールアドレス *</label>
+          <input type="email" required placeholder="example@email.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label id="modal-msg-label" class="block text-xs font-bold text-navy mb-1.5">ご質問・メッセージ（任意）</label>
+          <textarea rows="3" placeholder="面談日程や未経験からの進め方などお気軽にどうぞ。" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeEntryModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100">キャンセル</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-warm hover:bg-warm-dark text-white text-sm font-bold">送信する（デモ）</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- トースト -->
+  <div id="demo-toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-navy text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-xl border border-white/15 flex items-center gap-2.5 max-w-sm">
+      <span class="w-2 h-2 rounded-full bg-warm shrink-0"></span>
+      <span id="demo-toast-msg">プロトタイプ通知</span>
+    </div>
+  </div>
+
+  <script>
+    function switchWorkTab(tabKey) {
+      const isRole = tabKey === 'role';
+      document.getElementById('tab-panel-role').classList.toggle('hidden', !isRole);
+      document.getElementById('tab-panel-career').classList.toggle('hidden', isRole);
+
+      const roleBtn = document.getElementById('tab-btn-role');
+      const careerBtn = document.getElementById('tab-btn-career');
+      roleBtn.setAttribute('aria-selected', String(isRole));
+      careerBtn.setAttribute('aria-selected', String(!isRole));
+
+      roleBtn.className = isRole
+        ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy text-white shadow-sm transition-all'
+        : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy transition-all';
+      careerBtn.className = !isRole
+        ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy text-white shadow-sm transition-all'
+        : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy transition-all';
+    }
+
+    function getStickyOffset() {
+      const header = document.querySelector('header');
+      const anchorNav = document.getElementById('page-anchor-nav');
+      return (header ? header.offsetHeight : 64) + (anchorNav ? anchorNav.offsetHeight : 48) + 12;
+    }
+
+    function smoothScrollToSection(sectionId) {
+      const target = document.getElementById(sectionId);
+      if (!target) return;
+      const top = target.getBoundingClientRect().top + window.scrollY - getStickyOffset();
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      setActiveAnchorLink(sectionId);
+    }
+
+    function setActiveAnchorLink(activeId) {
+      document.querySelectorAll('.anchor-nav-link').forEach(link => {
+        const isMatch = link.getAttribute('data-target') === activeId;
+        link.classList.toggle('text-air', isMatch);
+        link.classList.toggle('border-air', isMatch);
+        link.classList.toggle('text-slate-600', !isMatch);
+        link.classList.toggle('border-transparent', !isMatch);
+      });
+    }
+
+    function updateActiveAnchorOnScroll() {
+      const sectionIds = ['section-numbers', 'section-work', 'section-schedule', 'section-details', 'section-fit', 'section-people', 'section-faq', 'section-jobs'];
+      const offset = getStickyOffset() + 45;
+      let currentId = sectionIds[0];
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= offset) {
+          currentId = id;
+        }
+      }
+      setActiveAnchorLink(currentId);
+    }
+
+    function toggleFaqItem(idx) {
+      const items = document.querySelectorAll('#faq-list .faq-item');
+      const target = items[idx];
+      if (!target) return;
+      const trigger = target.querySelector('.faq-trigger');
+      const answer = target.querySelector('.faq-answer');
+      const chevron = target.querySelector('.faq-chevron');
+      const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+      trigger.setAttribute('aria-expanded', String(!isOpen));
+      answer.classList.toggle('hidden', isOpen);
+      chevron.classList.toggle('rotate-180', !isOpen);
+    }
+
+    function openEntryModal(mode) {
+      const modal = document.getElementById('entry-modal');
+      document.getElementById('modal-badge').textContent = mode === 'casual' ? 'CASUAL CONTACT' : 'ENTRY FORM';
+      document.getElementById('modal-title').textContent = mode === 'casual' ? 'まずは気軽に質問・相談' : '施工管理へのエントリー';
+      modal.classList.remove('hidden');
+    }
+
+    function closeEntryModal() {
+      document.getElementById('entry-modal').classList.add('hidden');
+    }
+
+    function submitDemoEntry(e) {
+      e.preventDefault();
+      closeEntryModal();
+      e.target.reset();
+      showDemoToast('送信完了しました（※プロトタイプのため実送信は行われません）');
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    let toastTimer = null;
+    function showDemoToast(message) {
+      const toast = document.getElementById('demo-toast');
+      const msgEl = document.getElementById('demo-toast-msg');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2800);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      if (mobileBtn) mobileBtn.addEventListener('click', toggleMobileMenu);
+      const modal = document.getElementById('entry-modal');
+      if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeEntryModal(); });
+      updateActiveAnchorOnScroll();
+      window.addEventListener('scroll', updateActiveAnchorOnScroll, { passive: true });
+    });
+  </script>
+</body>
+</html>
